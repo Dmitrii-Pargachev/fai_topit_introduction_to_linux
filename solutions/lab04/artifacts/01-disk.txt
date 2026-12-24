@@ -1,0 +1,136 @@
+2026-12-22T17:54:27+03:00
+Boot ID: 83c72564-9040-4789-b516-8c4978603bed
+
+$ lsblk -e7 -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS
+NAME    SIZE TYPE FSTYPE MOUNTPOINTS
+sr0    1024M rom         
+vda      16G disk        
+|-vda1   16M part        
+|-vda2  884M part vfat   /boot/efi
+|-vda3 14.3G part ext4   /
+`-vda4  857M part swap   [SWAP]
+vdb       2G disk        
+wipefs: invalid offset argument: 'TYPE': Invalid argument
+wipefs: invalid offset argument: 'TYPE': Invalid argument
+
+SSH   dev@debian   |   2026-12-22T17:54:27+03:00
+
+$ lsblk -d -o NAME,SIZE,TYPE,LOG-SEC,PHY-SEC /dev/vdb
+NAME SIZE TYPE LOG-SEC PHY-SEC
+vdb    2G disk     512     512
+
+$ blockdev --getsize64 /dev/vdb
+2147483648
+
+$ blockdev --getss /dev/vdb
+512
+
+$ blockdev --getpbsz /dev/vdb
+512
+
+$ blockdev --getsz /dev/vdb
+4194304
+
+$ fdisk /dev/vdb (g, n, Enter, Enter, +1G, p, w)
+
+Welcome to fdisk (util-linux 2.41.5).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+Device does not contain a recognized partition table.
+Created a new DOS (MBR) disklabel with disk identifier 0xbef4ca32.
+
+Command (m for help): Created a new GPT disklabel (GUID: 328C9C44-6C24-4D0B-BC91-6B61CD9A63FA).
+
+Command (m for help): Partition number (1-128, default 1): First sector (2048-4194270, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-4194270, default 4192255): 
+Created a new partition 1 of type 'Linux filesystem' and of size 1 GiB.
+
+Command (m for help): Disk /dev/vdb: 2 GiB, 2147483648 bytes, 4194304 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 328C9C44-6C24-4D0B-BC91-6B61CD9A63FA
+
+Device     Start     End Sectors Size Type
+/dev/vdb1   2048 2099199 2097152   1G Linux filesystem
+
+Command (m for help): The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+
+
+$ fdisk -l /dev/vdb
+Disk /dev/vdb: 2 GiB, 2147483648 bytes, 4194304 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 328C9C44-6C24-4D0B-BC91-6B61CD9A63FA
+
+Device     Start     End Sectors Size Type
+/dev/vdb1   2048 2099199 2097152   1G Linux filesystem
+
+$ mkfs.ext4 /dev/vdb1
+mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:      0/262144             done                            
+Creating filesystem with 262144 4k blocks and 65536 inodes
+Filesystem UUID: a4e29167-a234-4e1f-8814-6c1e6402c3ea
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376
+
+Allocating group tables: 0/8   done                            
+Writing inode tables: 0/8   done                            
+Creating journal (8192 blocks): done
+Writing superblocks and filesystem accounting information: 0/8   done
+
+
+SSH   dev@debian   |   2026-12-22T17:54:27+03:00
+
+$ blkid /dev/vdb1
+/dev/vdb1: UUID="a4e29167-a234-4e1f-8814-6c1e6402c3ea" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="f0056d1c-7a29-47cc-8df1-bec9c0094a3b"
+
+$ mkdir /mnt/disk1
+
+$ mount /dev/vdb1 /mnt/disk1
+
+$ cp /etc/os-release /mnt/disk1/debian.txt
+
+$ cmp /etc/os-release /mnt/disk1/debian.txt
+e249e69c32d81350fdd6b05ac5575255f14e380ba14b8454acea14e49f088bfa  /mnt/disk1/debian.txt
+
+$ findmnt -M /mnt/disk1
+TARGET     SOURCE    FSTYPE OPTIONS
+/mnt/disk1 /dev/vdb1 ext4   rw,relatime
+
+
+$ lsblk -e7
+NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sr0     11:0    1 1024M  1 rom  
+vda    254:0    0   16G  0 disk 
+|-vda1 254:1    0   16M  0 part 
+|-vda2 254:2    0  884M  0 part /boot/efi
+|-vda3 254:3    0 14.3G  0 part /
+`-vda4 254:4    0  857M  0 part [SWAP]
+vdb    254:16   0    2G  0 disk 
+`-vdb1 254:17   0    1G  0 part /mnt/disk1
+
+$ findmnt -M /mnt/disk1
+TARGET     SOURCE    FSTYPE OPTIONS
+/mnt/disk1 /dev/vdb1 ext4   rw,relatime
+
+$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+udev            1.9G     0  1.9G   0% /dev
+tmpfs           392M  812K  391M   1% /run
+/dev/vda3        14G  1.6G   12G  12% /
+tmpfs           2.0G     0  2.0G   0% /dev/shm
+efivarfs        256K   18K  239K   7% /sys/firmware/efi/efivars
+tmpfs           5.0M     0  5.0M   0% /run/lock
+tmpfs           1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs           2.0G     0  2.0G   0% /tmp
+/dev/vda2       884M  9.6M  875M   2% /boot/efi
+tmpfs           1.0M     0  1.0M   0% /run/credentials/serial-getty@ttyAMA0.service
+tmpfs           1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs           392M   12K  392M   1% /run/user/1001
+/dev/vdb1       974M  284K  906M   1% /mnt/disk1

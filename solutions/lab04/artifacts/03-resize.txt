@@ -1,0 +1,92 @@
+2026-12-22T17:54:27+03:00
+Boot ID: 83c72564-9040-4789-b516-8c4978603bed
+
+$ df -h /mnt/disk1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb1       974M  284K  947M   1% /mnt/disk1
+
+$ umount /mnt/disk1
+
+$ fdisk -l /dev/vdb
+Disk /dev/vdb: 2 GiB, 2147483648 bytes, 4194304 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 328C9C44-6C24-4D0B-BC91-6B61CD9A63FA
+
+Device     Start     End Sectors Size Type
+/dev/vdb1   2048 2099199 2097152   1G Linux filesystem
+$ fdisk --wipe-partitions never /dev/vdb (d, n, 1, 2048, Enter, p, w)
+
+Welcome to fdisk (util-linux 2.41.5).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+
+Command (m for help): Selected partition 1
+Partition 1 has been deleted.
+
+Command (m for help): Partition number (1-128, default 1): First sector (2048-4194270, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-4194270, default 4192255): 
+Created a new partition 1 of type 'Linux filesystem' and of size 2 GiB.
+Partition #1 contains a ext4 signature.
+
+Command (m for help): 
+Disk /dev/vdb: 2 GiB, 2147483648 bytes, 4194304 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 328C9C44-6C24-4D0B-BC91-6B61CD9A63FA
+
+Device     Start     End Sectors Size Type
+/dev/vdb1   2048 4192255 4190208   2G Linux filesystem
+
+Command (m for help): The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+
+
+$ fdisk -l /dev/vdb
+Disk /dev/vdb: 2 GiB, 2147483648 bytes, 4194304 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 328C9C44-6C24-4D0B-BC91-6B61CD9A63FA
+
+Device     Start     End Sectors Size Type
+/dev/vdb1   2048 4192255 4190208   2G Linux filesystem
+
+$ e2fsck -f -p /dev/vdb1
+/dev/vdb1: 13/65536 files (0.0% non-contiguous), 13020/262144 blocks
+
+$ blockdev --getsize64 /dev/vdb1
+2145386496
+Block count:              262144
+Block size:               4096
+
+SSH   dev@debian   |   2026-12-22T17:54:27+03:00
+
+$ lsblk -o NAME,START,SIZE,FSTYPE /dev/vdb
+NAME   START SIZE FSTYPE
+vdb            2G 
+`-vdb1  2048   2G ext4
+
+$ resize2fs /dev/vdb1
+resize2fs 1.47.2 (1-Jan-2025)
+Resizing the filesystem on /dev/vdb1 to 523776 (4k) blocks.
+The filesystem on /dev/vdb1 is now 523776 (4k) blocks long.
+
+
+$ mount /dev/vdb1 /mnt/disk1
+
+$ df -h /mnt/disk1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb1       2.0G  284K  1.9G   1% /mnt/disk1
+
+$ sha256sum -c disk.sha256
+/mnt/disk1/debian.txt: OK
+
+
+$ cmp /etc/os-release /mnt/disk1/debian.txt

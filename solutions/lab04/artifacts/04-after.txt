@@ -1,0 +1,239 @@
+2026-12-22T17:55:48+03:00
+Boot ID: 753c6ba4-3f38-41e9-b0e2-77dd21d497ff
+
+SSH   dev@debian   |   2026-12-22T17:55:48+03:00
+
+$ df -h /mnt/vol1
+Filesystem                  Size  Used Avail Use% Mounted on
+/dev/mapper/gr01-lv_linear  2.9G  792K  2.8G   1% /mnt/vol1
+
+$ vgextend gr01 /dev/vdi1
+File descriptor 3 (/dev/pts/1) leaked on vgextend invocation. Parent PID 827: /bin/bash
+  Volume group "gr01" successfully extended
+
+$ lvextend -r -L +1G /dev/gr01/lv_linear /dev/vdi1
+File descriptor 3 (/dev/pts/1) leaked on lvextend invocation. Parent PID 827: /bin/bash
+  File system ext4 found on gr01/lv_linear mounted at /mnt/vol1.
+  Size of logical volume gr01/lv_linear changed from 3.00 GiB (768 extents) to 4.00 GiB (1024 extents).
+  Extending file system ext4 to 4.00 GiB (4294967296 bytes) on gr01/lv_linear...
+resize2fs /dev/gr01/lv_linear
+resize2fs 1.47.2 (1-Jan-2025)
+Filesystem at /dev/gr01/lv_linear is mounted on /mnt/vol1; on-line resizing required
+old_desc_blocks = 1, new_desc_blocks = 1
+The filesystem on /dev/gr01/lv_linear is now 1048576 (4k) blocks long.
+
+resize2fs done
+  Extended file system ext4 on gr01/lv_linear.
+  Logical volume gr01/lv_linear successfully resized.
+
+$ df -h /mnt/vol1
+Filesystem                  Size  Used Avail Use% Mounted on
+/dev/mapper/gr01-lv_linear  3.9G  792K  3.7G   1% /mnt/vol1
+
+
+$ lsblk -e7
+NAME                        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sr0                          11:0    1 1024M  1 rom  
+vda                         254:0    0   16G  0 disk 
+|-vda1                      254:1    0   16M  0 part 
+|-vda2                      254:2    0  884M  0 part /boot/efi
+|-vda3                      254:3    0 14.3G  0 part /
+`-vda4                      254:4    0  857M  0 part [SWAP]
+vdb                         254:16   0    2G  0 disk 
+`-vdb1                      254:17   0    2G  0 part 
+vdc                         254:32   0    2G  0 disk 
+`-vdc1                      254:33   0    2G  0 part 
+  `-gr01-lv_linear          253:0    0    4G  0 lvm  /mnt/vol1
+vdd                         254:48   0    2G  0 disk 
+`-vdd1                      254:49   0    2G  0 part 
+  `-gr01-lv_linear          253:0    0    4G  0 lvm  /mnt/vol1
+vde                         254:64   0    2G  0 disk 
+`-vde1                      254:65   0    2G  0 part 
+  `-gr02-lv_stripe          253:1    0    4G  0 lvm  /mnt/vol2
+vdf                         254:80   0    2G  0 disk 
+`-vdf1                      254:81   0    2G  0 part 
+  `-gr02-lv_stripe          253:1    0    4G  0 lvm  /mnt/vol2
+vdg                         254:96   0    2G  0 disk 
+`-vdg1                      254:97   0    2G  0 part 
+  |-gr03-lv_mirror_rmeta_0  253:2    0    4M  0 lvm  
+  | `-gr03-lv_mirror        253:6    0    1G  0 lvm  /mnt/vol3
+  `-gr03-lv_mirror_rimage_0 253:3    0    1G  0 lvm  
+    `-gr03-lv_mirror        253:6    0    1G  0 lvm  /mnt/vol3
+vdh                         254:112  0    2G  0 disk 
+`-vdh1                      254:113  0    2G  0 part 
+  |-gr03-lv_mirror_rmeta_1  253:4    0    4M  0 lvm  
+  | `-gr03-lv_mirror        253:6    0    1G  0 lvm  /mnt/vol3
+  `-gr03-lv_mirror_rimage_1 253:5    0    1G  0 lvm  
+    `-gr03-lv_mirror        253:6    0    1G  0 lvm  /mnt/vol3
+vdi                         254:128  0    2G  0 disk 
+`-vdi1                      254:129  0    2G  0 part 
+  `-gr01-lv_linear          253:0    0    4G  0 lvm  /mnt/vol1
+
+$ vgs
+File descriptor 3 (/dev/pts/1) leaked on vgs invocation. Parent PID 827: /bin/bash
+  VG   #PV #LV #SN Attr   VSize  VFree 
+  gr01   3   1   0 wz--n- <5.99g <1.99g
+  gr02   2   1   0 wz--n-  3.99g     0 
+  gr03   2   1   0 wz--n-  3.99g  1.98g
+
+$ vgdisplay
+File descriptor 3 (/dev/pts/1) leaked on vgdisplay invocation. Parent PID 827: /bin/bash
+  --- Volume group ---
+  VG Name               gr02
+  System ID             
+  Format                lvm2
+  Metadata Areas        2
+  Metadata Sequence No  2
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               1
+  Max PV                0
+  Cur PV                2
+  Act PV                2
+  VG Size               3.99 GiB
+  PE Size               4.00 MiB
+  Total PE              1022
+  Alloc PE / Size       1022 / 3.99 GiB
+  Free  PE / Size       0 / 0   
+  VG UUID               jQXQD0-i1vx-Kyum-ieoM-UfLw-U3wj-IEPHjv
+   
+  --- Volume group ---
+  VG Name               gr01
+  System ID             
+  Format                lvm2
+  Metadata Areas        3
+  Metadata Sequence No  4
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               1
+  Max PV                0
+  Cur PV                3
+  Act PV                3
+  VG Size               <5.99 GiB
+  PE Size               4.00 MiB
+  Total PE              1533
+  Alloc PE / Size       1024 / 4.00 GiB
+  Free  PE / Size       509 / <1.99 GiB
+  VG UUID               lbgfiZ-GWHO-qJSQ-AR6S-Wlq2-Q388-MxZ0wZ
+   
+  --- Volume group ---
+  VG Name               gr03
+  System ID             
+  Format                lvm2
+  Metadata Areas        2
+  Metadata Sequence No  3
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               1
+  Max PV                0
+  Cur PV                2
+  Act PV                2
+  VG Size               3.99 GiB
+  PE Size               4.00 MiB
+  Total PE              1022
+  Alloc PE / Size       514 / <2.01 GiB
+  Free  PE / Size       508 / 1.98 GiB
+  VG UUID               cDqo6j-xI8C-QlI8-EqaG-ocHF-BbMp-UZBbnr
+   
+
+$ lvs -a -o+segtype,devices
+File descriptor 3 (/dev/pts/1) leaked on lvs invocation. Parent PID 827: /bin/bash
+  LV                   VG   Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert Type    Devices                                    
+  lv_linear            gr01 -wi-ao---- 4.00g                                                     linear  /dev/vdc1(0)                               
+  lv_linear            gr01 -wi-ao---- 4.00g                                                     linear  /dev/vdd1(0)                               
+  lv_linear            gr01 -wi-ao---- 4.00g                                                     linear  /dev/vdi1(0)                               
+  lv_stripe            gr02 -wi-ao---- 3.99g                                                     striped /dev/vde1(0),/dev/vdf1(0)                  
+  lv_mirror            gr03 rwi-aor--- 1.00g                                    100.00           raid1   lv_mirror_rimage_0(0),lv_mirror_rimage_1(0)
+  [lv_mirror_rimage_0] gr03 iwi-aor--- 1.00g                                                     linear  /dev/vdg1(1)                               
+  [lv_mirror_rimage_1] gr03 iwi-aor--- 1.00g                                                     linear  /dev/vdh1(1)                               
+  [lv_mirror_rmeta_0]  gr03 ewi-aor--- 4.00m                                                     linear  /dev/vdg1(0)                               
+  [lv_mirror_rmeta_1]  gr03 ewi-aor--- 4.00m                                                     linear  /dev/vdh1(0)                               
+
+$ lvdisplay
+File descriptor 3 (/dev/pts/1) leaked on lvdisplay invocation. Parent PID 827: /bin/bash
+  --- Logical volume ---
+  LV Path                /dev/gr02/lv_stripe
+  LV Name                lv_stripe
+  VG Name                gr02
+  LV UUID                Y2V11M-Y9JK-uAxj-eNn1-o932-2zUG-OBAxfR
+  LV Write Access        read/write
+  LV Creation host, time debian, 2026-12-22 17:55:39 +0300
+  LV Status              available
+  # open                 1
+  LV Size                3.99 GiB
+  Current LE             1022
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     512
+  Block device           253:1
+   
+  --- Logical volume ---
+  LV Path                /dev/gr01/lv_linear
+  LV Name                lv_linear
+  VG Name                gr01
+  LV UUID                uLqq7C-t1cx-LzeT-IJG0-Md0R-ui1w-P38XXn
+  LV Write Access        read/write
+  LV Creation host, time debian, 2026-12-22 17:55:39 +0300
+  LV Status              available
+  # open                 1
+  LV Size                4.00 GiB
+  Current LE             1024
+  Segments               3
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     256
+  Block device           253:0
+   
+  --- Logical volume ---
+  LV Path                /dev/gr03/lv_mirror
+  LV Name                lv_mirror
+  VG Name                gr03
+  LV UUID                H75fJh-y0B7-VwLS-VLMK-rfGm-3eGz-QO5Mkf
+  LV Write Access        read/write
+  LV Creation host, time debian, 2026-12-22 17:55:40 +0300
+  LV Status              available
+  # open                 1
+  LV Size                1.00 GiB
+  Current LE             256
+  Mirrored volumes       2
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     256
+  Block device           253:6
+   
+
+$ df -hT
+Filesystem                 Type      Size  Used Avail Use% Mounted on
+udev                       devtmpfs  1.9G     0  1.9G   0% /dev
+tmpfs                      tmpfs     392M  932K  391M   1% /run
+/dev/vda3                  ext4       14G  1.6G   12G  13% /
+tmpfs                      tmpfs     2.0G     0  2.0G   0% /dev/shm
+efivarfs                   efivarfs  256K   20K  237K   8% /sys/firmware/efi/efivars
+tmpfs                      tmpfs     5.0M     0  5.0M   0% /run/lock
+tmpfs                      tmpfs     1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs                      tmpfs     2.0G     0  2.0G   0% /tmp
+/dev/vda2                  vfat      884M  9.6M  875M   2% /boot/efi
+tmpfs                      tmpfs     1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs                      tmpfs     1.0M     0  1.0M   0% /run/credentials/serial-getty@ttyAMA0.service
+tmpfs                      tmpfs     392M   12K  392M   1% /run/user/1001
+/dev/mapper/gr01-lv_linear ext4      3.9G  792K  3.7G   1% /mnt/vol1
+/dev/mapper/gr02-lv_stripe ext4      3.9G  1.1M  3.7G   1% /mnt/vol2
+/dev/mapper/gr03-lv_mirror ext4      974M  280K  906M   1% /mnt/vol3
+File descriptor 3 (/dev/pts/1) leaked on vgs invocation. Parent PID 1573: /bin/bash
+
+$ findmnt -M /mnt/vol1
+TARGET    SOURCE                     FSTYPE OPTIONS
+/mnt/vol1 /dev/mapper/gr01-lv_linear ext4   rw,relatime
+
+$ cat /mnt/vol1/test.txt
+ITMO Linux
+Lab 04
+Linear volume

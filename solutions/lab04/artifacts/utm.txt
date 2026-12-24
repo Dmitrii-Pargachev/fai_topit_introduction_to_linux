@@ -1,0 +1,8 @@
+UTM / QEMU arm64
+Отдельная копия ВМ new Linux для ПР 4
+PR4-disk.utm  A6A3DBB9-1E26-4ACD-BE34-82AADD8EA19D
+  A3A9EB06-7B3F-47B2-B4D8-365911B2604D.qcow2, disk1.img
+PR4-9162-lvm.utm  A6B8D1AF-6635-4FFC-BA56-A57BA272E5FA
+  A3A9EB06-7B3F-47B2-B4D8-365911B2604D.qcow2, disk1.img, d1.img, d2.img, d3.img, d4.img, d5.img, d6.img, d7.img
+PR4-9162-repair.utm  563290DD-2B06-42EF-8723-3733085E3DE8
+  A3A9EB06-7B3F-47B2-B4D8-365911B2604D.qcow2, disk1.img, d1.img, d2.img, d3.img, d4.img, d5.img, d7.img, d8.img

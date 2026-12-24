@@ -1,0 +1,70 @@
+2026-12-22T21:31:58+03:00
+Boot ID: 8e9edd05-1367-4ad2-b54a-53e5dafcde4f
+
+$ mkdir /mnt/snap
+
+$ vgs gr01
+  VG   #PV #LV #SN Attr   VSize  VFree 
+  gr01   3   1   0 wz--n- <5.99g <1.99g
+Вторая консоль SSH (root): while true; do date -Is >> /mnt/vol1/live.txt; sleep 3; done
+$ timeout 5 tail -f /mnt/vol1/live.txt
+2026-12-22T21:31:54+03:00
+2026-12-22T21:31:57+03:00
+2026-12-22T21:32:00+03:00
+2026-12-22T21:32:03+03:00
+
+$ lvcreate -y -s -L 1G -n snap1 /dev/gr01/lv_linear
+  Logical volume "snap1" created.
+
+$ mount -o ro /dev/gr01/snap1 /mnt/snap
+
+$ findmnt -M /mnt/snap
+TARGET    SOURCE                 FSTYPE OPTIONS
+/mnt/snap /dev/mapper/gr01-snap1 ext4   ro,relatime
+
+$ kill -INT 1219
+
+SSH   dev@debian   |   2026-12-22T21:32:13+03:00
+
+$ findmnt -M /mnt/snap
+TARGET    SOURCE                 FSTYPE OPTIONS
+/mnt/snap /dev/mapper/gr01-snap1 ext4   ro,relatime
+
+$ lvs -o lv_name,origin,lv_size,data_percent gr01
+  LV        Origin    LSize Data% 
+  lv_linear           4.00g       
+  snap1     lv_linear 1.00g 0.01  
+
+$ wc -l /mnt/snap/live.txt /mnt/vol1/live.txt
+  4 /mnt/snap/live.txt
+  6 /mnt/vol1/live.txt
+ 10 total
+
+$ diff -u /mnt/snap/live.txt /mnt/vol1/live.txt
+--- /mnt/snap/live.txt	2026-12-22 21:32:03.871922413 +0300
++++ /mnt/vol1/live.txt	2026-12-22 21:32:09.900410645 +0300
+@@ -2,3 +2,5 @@
+ 2026-12-22T21:31:57+03:00
+ 2026-12-22T21:32:00+03:00
+ 2026-12-22T21:32:03+03:00
++2026-12-22T21:32:06+03:00
++2026-12-22T21:32:09+03:00
+
+
+SSH   dev@debian   |   2026-12-22T21:32:13+03:00
+
+$ umount /mnt/snap
+
+$ lvremove -y /dev/gr01/snap1
+  Logical volume "snap1" successfully removed.
+
+$ lvs gr01
+  LV        VG   Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  lv_linear gr01 -wi-ao---- 4.00g                                                    
+
+$ cat /mnt/vol1/test.txt
+ITMO Linux
+Lab 04
+Linear volume
+
+

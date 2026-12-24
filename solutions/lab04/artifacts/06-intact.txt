@@ -1,0 +1,27 @@
+2026-12-22T21:30:40+03:00
+Boot ID: fc6fb64f-1891-46d9-9454-0daa01b74ed5
+
+SSH   dev@debian   |   2026-12-22T21:30:40+03:00
+
+$ lvs -a -o name,copy_percent,devices gr03
+  LV                   Cpy%Sync Devices                                    
+  lv_mirror            100.00   lv_mirror_rimage_0(0),lv_mirror_rimage_1(0)
+  [lv_mirror_rimage_0]          /dev/vdg1(1)                               
+  [lv_mirror_rimage_1]          /dev/vdh1(1)                               
+  [lv_mirror_rmeta_0]           /dev/vdg1(0)                               
+  [lv_mirror_rmeta_1]           /dev/vdh1(0)                               
+
+$ cat /mnt/vol3/survive.txt
+ITMO, lab 04, RAID1, 2026-12-22T21:30:40+03:00
+2e95e8435eb3be1749f0b7388d28c0e8d60e4b49233accfb2165d1a50753b988  /mnt/vol3/survive.txt
+
+
+$ pvs -o pv_name,pv_uuid,vg_name
+  PV         PV UUID                                VG  
+  /dev/vdc1  L2vmN8-hyxz-FhjV-lxym-KIRn-8P79-dvf9a2 gr01
+  /dev/vdd1  4YQJjo-g01p-b4g0-7ace-ugJ8-yCfZ-HvgL3N gr01
+  /dev/vde1  nHGscc-zGCR-3mtI-mu7u-4NxD-C3MO-3XJSB2 gr02
+  /dev/vdf1  70iNte-ZP9i-XKN3-oddX-4swA-10fw-rmts8U gr02
+  /dev/vdg1  XM1FwU-qqGJ-u6Fp-Ihn7-yiIh-8dGr-2zHni9 gr03
+  /dev/vdh1  EGVaIM-3NM6-2eHp-X5ad-YDcZ-cZl9-DiiPhW gr03
+  /dev/vdi1  g8tfNx-bMRH-TxDi-aHZ7-ZwY1-WRMG-3v4HQn gr01

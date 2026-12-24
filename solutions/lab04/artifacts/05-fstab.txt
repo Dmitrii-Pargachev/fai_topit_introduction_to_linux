@@ -1,0 +1,58 @@
+2026-12-22T17:55:48+03:00
+Boot ID: 753c6ba4-3f38-41e9-b0e2-77dd21d497ff
+
+$ cp -p /etc/fstab /etc/fstab.lab04
+
+$ cat /etc/fstab
+# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a
+# device; this may be used with UUID= as a more robust way to name devices
+# that works even if disks are added and removed. See fstab(5).
+#
+# systemd generates mount units based on this file, see systemd.mount(5).
+# Please run 'systemctl daemon-reload' after making changes here.
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+# / was on /dev/vda3 during installation
+UUID=f96a83b0-2ad1-4a48-9baf-ad1d9f0c3a0e /               ext4    errors=remount-ro 0       1
+# /boot/efi was on /dev/vda2 during installation
+UUID=A135-DB08  /boot/efi       vfat    umask=0077      0       1
+# swap was on /dev/vda4 during installation
+UUID=9b9b12d8-6513-433b-8b07-145996792e55 none            swap    sw              0       0
+/dev/sr0        /media/cdrom0   udf,iso9660 user,noauto     0       0
+
+# ITMO Linux 04
+/dev/mapper/gr01-lv_linear /mnt/vol1 ext4 defaults,nofail,x-systemd.device-timeout=12s 0 2
+/dev/mapper/gr02-lv_stripe /mnt/vol2 ext4 defaults,nofail,x-systemd.device-timeout=12s 0 2
+/dev/mapper/gr03-lv_mirror /mnt/vol3 ext4 defaults,nofail,x-systemd.device-timeout=12s 0 2
+
+$ systemctl daemon-reload
+
+$ umount /mnt/vol1 /mnt/vol2 /mnt/vol3
+
+$ mount -a
+
+$ findmnt --verify
+
+0 parse errors, 0 errors, 1 warning
+/media/cdrom0
+   [W] cannot detect on-disk filesystem type (No medium found)
+
+$ findmnt -M /mnt/vol1
+TARGET    SOURCE                     FSTYPE OPTIONS
+/mnt/vol1 /dev/mapper/gr01-lv_linear ext4   rw,relatime
+
+$ findmnt -M /mnt/vol2
+TARGET    SOURCE                     FSTYPE OPTIONS
+/mnt/vol2 /dev/mapper/gr02-lv_stripe ext4   rw,relatime,stripe=32
+
+$ findmnt -M /mnt/vol3
+TARGET    SOURCE                     FSTYPE OPTIONS
+/mnt/vol3 /dev/mapper/gr03-lv_mirror ext4   rw,relatime
+
+$ df -hT /mnt/vol1 /mnt/vol2 /mnt/vol3
+Filesystem                 Type  Size  Used Avail Use% Mounted on
+/dev/mapper/gr01-lv_linear ext4  3.9G  796K  3.7G   1% /mnt/vol1
+/dev/mapper/gr02-lv_stripe ext4  3.9G  1.1M  3.7G   1% /mnt/vol2
+/dev/mapper/gr03-lv_mirror ext4  974M  280K  906M   1% /mnt/vol3

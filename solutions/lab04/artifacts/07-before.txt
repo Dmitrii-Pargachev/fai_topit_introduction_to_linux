@@ -1,0 +1,15 @@
+2026-12-22T17:54:27+03:00
+Boot ID: 83c72564-9040-4789-b516-8c4978603bed
+
+SSH   dev@debian   |   2026-12-22T17:54:27+03:00
+
+$ bash -n script_passport_v4.sh
+
+$ ./script_passport_v4.sh PASSPORT/no-lvm.txt
+Готово: PASSPORT/no-lvm.txt (root)
+
+$ grep -A1 === LVM === PASSPORT/no-lvm.txt
+=== LVM ===
+LVM не используется
+
+

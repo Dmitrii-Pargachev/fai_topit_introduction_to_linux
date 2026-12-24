@@ -1,0 +1,8 @@
+disk   dev@192.168.64.5   boot_id 83c72564-9040-4789-b516-8c4978603bed   exit=0
+lvm   dev@192.168.64.6   boot_id 753c6ba4-3f38-41e9-b0e2-77dd21d497ff   exit=0
+reboot   dev@192.168.64.6   boot_id fc6fb64f-1891-46d9-9454-0daa01b74ed5   exit=0
+repair   dev@192.168.64.7   boot_id 8e9edd05-1367-4ad2-b54a-53e5dafcde4f   exit=0
+writer   dev@192.168.64.7   boot_id 8e9edd05-1367-4ad2-b54a-53e5dafcde4f   exit=0
+snap   dev@192.168.64.7   boot_id 8e9edd05-1367-4ad2-b54a-53e5dafcde4f   exit=0
+tests   dev@192.168.64.7   boot_id 8e9edd05-1367-4ad2-b54a-53e5dafcde4f   exit=0
+final   dev@192.168.64.7   boot_id 8e9edd05-1367-4ad2-b54a-53e5dafcde4f   exit=0

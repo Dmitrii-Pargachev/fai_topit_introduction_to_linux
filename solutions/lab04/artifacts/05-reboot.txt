@@ -1,0 +1,29 @@
+2026-12-22T21:30:40+03:00
+Boot ID: fc6fb64f-1891-46d9-9454-0daa01b74ed5
+
+SSH   dev@debian   |   2026-12-22T21:30:40+03:00
+
+$ findmnt -M /mnt/vol1
+TARGET    SOURCE                     FSTYPE OPTIONS
+/mnt/vol1 /dev/mapper/gr01-lv_linear ext4   rw,relatime
+
+$ findmnt -M /mnt/vol2
+TARGET    SOURCE                     FSTYPE OPTIONS
+/mnt/vol2 /dev/mapper/gr02-lv_stripe ext4   rw,relatime,stripe=32
+
+$ findmnt -M /mnt/vol3
+TARGET    SOURCE                     FSTYPE OPTIONS
+/mnt/vol3 /dev/mapper/gr03-lv_mirror ext4   rw,relatime
+
+$ df -hT /mnt/vol1 /mnt/vol2 /mnt/vol3
+Filesystem                 Type  Size  Used Avail Use% Mounted on
+/dev/mapper/gr01-lv_linear ext4  3.9G  796K  3.7G   1% /mnt/vol1
+/dev/mapper/gr02-lv_stripe ext4  3.9G  1.1M  3.7G   1% /mnt/vol2
+/dev/mapper/gr03-lv_mirror ext4  974M  280K  906M   1% /mnt/vol3
+
+$ cat /mnt/vol1/test.txt
+ITMO Linux
+Lab 04
+Linear volume
+
+

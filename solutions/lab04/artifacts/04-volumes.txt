@@ -1,0 +1,145 @@
+2026-12-22T17:55:39+03:00
+Boot ID: 753c6ba4-3f38-41e9-b0e2-77dd21d497ff
+
+$ mkdir /mnt/vol1 /mnt/vol2 /mnt/vol3
+
+$ vgcreate gr01 /dev/vdc1 /dev/vdd1
+File descriptor 3 (/dev/pts/1) leaked on vgcreate invocation. Parent PID 827: /bin/bash
+  Volume group "gr01" successfully created
+
+$ lvcreate -y -L 3G -n lv_linear gr01
+File descriptor 3 (/dev/pts/1) leaked on lvcreate invocation. Parent PID 827: /bin/bash
+  Logical volume "lv_linear" created.
+
+$ vgdisplay gr01
+File descriptor 3 (/dev/pts/1) leaked on vgdisplay invocation. Parent PID 827: /bin/bash
+  --- Volume group ---
+  VG Name               gr01
+  System ID             
+  Format                lvm2
+  Metadata Areas        2
+  Metadata Sequence No  2
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               0
+  Max PV                0
+  Cur PV                2
+  Act PV                2
+  VG Size               3.99 GiB
+  PE Size               4.00 MiB
+  Total PE              1022
+  Alloc PE / Size       768 / 3.00 GiB
+  Free  PE / Size       254 / 1016.00 MiB
+  VG UUID               lbgfiZ-GWHO-qJSQ-AR6S-Wlq2-Q388-MxZ0wZ
+   
+File descriptor 3 (/dev/pts/1) leaked on vgs invocation. Parent PID 1411: /bin/bash
+
+$ mkfs.ext4 /dev/gr01/lv_linear
+mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:      0/786432             failed - Input/output error
+Creating filesystem with 786432 4k blocks and 196608 inodes
+Filesystem UUID: 12bf0ebd-d077-4cad-9030-18d3bfb6a51e
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912
+
+Allocating group tables:  0/24     done                            
+Writing inode tables:  0/24     done                            
+Creating journal (16384 blocks): done
+Writing superblocks and filesystem accounting information:  0/24     done
+
+
+SSH   dev@debian   |   2026-12-22T17:55:39+03:00
+
+$ mount /dev/gr01/lv_linear /mnt/vol1
+
+$ lvs -o lv_name,lv_size,segtype,devices gr01
+File descriptor 3 (/dev/pts/1) leaked on lvs invocation. Parent PID 827: /bin/bash
+  LV        LSize Type   Devices     
+  lv_linear 3.00g linear /dev/vdc1(0)
+  lv_linear 3.00g linear /dev/vdd1(0)
+
+
+$ vgcreate gr02 /dev/vde1 /dev/vdf1
+File descriptor 3 (/dev/pts/1) leaked on vgcreate invocation. Parent PID 827: /bin/bash
+  Volume group "gr02" successfully created
+
+$ lvcreate -y -i 2 -I 64 -l 100%FREE -n lv_stripe gr02
+File descriptor 3 (/dev/pts/1) leaked on lvcreate invocation. Parent PID 827: /bin/bash
+  Logical volume "lv_stripe" created.
+
+$ mkfs.ext4 /dev/gr02/lv_stripe
+mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:       0/1046528               failed - Input/output error
+Creating filesystem with 1046528 4k blocks and 261632 inodes
+Filesystem UUID: f8321453-4464-42b4-a558-33318c4d167a
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912, 819200, 884736
+
+Allocating group tables:  0/32     done                            
+Writing inode tables:  0/32     done                            
+Creating journal (16384 blocks): done
+Writing superblocks and filesystem accounting information:  0/32     done
+
+
+SSH   dev@debian   |   2026-12-22T17:55:39+03:00
+
+$ mount /dev/gr02/lv_stripe /mnt/vol2
+
+$ lvs -o vg_name,lv_name,lv_size,segtype,stripes,stripesize gr02
+File descriptor 3 (/dev/pts/1) leaked on lvs invocation. Parent PID 827: /bin/bash
+  VG   LV        LSize Type    #Str Stripe
+  gr02 lv_stripe 3.99g striped    2 64.00k
+
+File descriptor 3 (/dev/pts/1) leaked on lvs invocation. Parent PID 1443: /bin/bash
+
+$ vgcreate gr03 /dev/vdg1 /dev/vdh1
+File descriptor 3 (/dev/pts/1) leaked on vgcreate invocation. Parent PID 827: /bin/bash
+  Volume group "gr03" successfully created
+
+$ lvcreate -y --type raid1 -m 1 -L 1G -n lv_mirror gr03
+File descriptor 3 (/dev/pts/1) leaked on lvcreate invocation. Parent PID 827: /bin/bash
+  Logical volume "lv_mirror" created.
+File descriptor 3 (/dev/pts/1) leaked on lvs invocation. Parent PID 1491: /bin/bash
+File descriptor 3 (/dev/pts/1) leaked on lvs invocation. Parent PID 1496: /bin/bash
+File descriptor 3 (/dev/pts/1) leaked on lvs invocation. Parent PID 1501: /bin/bash
+File descriptor 3 (/dev/pts/1) leaked on lvs invocation. Parent PID 1506: /bin/bash
+
+$ lvs -a -o name,copy_percent,devices gr03
+File descriptor 3 (/dev/pts/1) leaked on lvs invocation. Parent PID 827: /bin/bash
+  LV                   Cpy%Sync Devices                                    
+  lv_mirror            100.00   lv_mirror_rimage_0(0),lv_mirror_rimage_1(0)
+  [lv_mirror_rimage_0]          /dev/vdg1(1)                               
+  [lv_mirror_rimage_1]          /dev/vdh1(1)                               
+  [lv_mirror_rmeta_0]           /dev/vdg1(0)                               
+  [lv_mirror_rmeta_1]           /dev/vdh1(0)                               
+
+$ mkfs.ext4 /dev/gr03/lv_mirror
+mke2fs 1.47.2 (1-Jan-2025)
+Discarding device blocks:      0/262144             done                            
+Creating filesystem with 262144 4k blocks and 65536 inodes
+Filesystem UUID: 1d2ab07e-b8b0-4f6f-91c5-ef57715a8614
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376
+
+Allocating group tables: 0/8   done                            
+Writing inode tables: 0/8   done                            
+Creating journal (8192 blocks): done
+Writing superblocks and filesystem accounting information: 0/8   done
+
+
+SSH   dev@debian   |   2026-12-22T17:55:47+03:00
+
+$ mount /dev/gr03/lv_mirror /mnt/vol3
+
+$ lvs -a -o name,copy_percent,devices gr03
+File descriptor 3 (/dev/pts/1) leaked on lvs invocation. Parent PID 827: /bin/bash
+  LV                   Cpy%Sync Devices                                    
+  lv_mirror            100.00   lv_mirror_rimage_0(0),lv_mirror_rimage_1(0)
+  [lv_mirror_rimage_0]          /dev/vdg1(1)                               
+  [lv_mirror_rimage_1]          /dev/vdh1(1)                               
+  [lv_mirror_rmeta_0]           /dev/vdg1(0)                               
+  [lv_mirror_rmeta_1]           /dev/vdh1(0)                               
+
+

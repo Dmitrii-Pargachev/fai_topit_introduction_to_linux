@@ -1,0 +1,155 @@
+Инвентаризация v4 | режим: root | пользователь: root
+
+=== Дата и рабочий каталог ===
+Tue Dec 22 17:54:27 MSK 2026
+/root/lab04-916240e3b42d7c27
+
+=== Ядро и разрядность ===
+Linux debian 6.12.113+deb13-arm64 #1 SMP Debian 6.12.113-1 (2026-10-15) aarch64 GNU/Linux
+
+=== Версия ОС ===
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.7
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+
+=== Процессор ===
+Architecture:                            aarch64
+Vendor ID:                               Apple
+Model name:                              -
+BIOS Model name:                         virt-10.0  CPU @ 2.0GHz
+Логических ядер: 6
+
+=== Кэш ===
+нет данных
+
+=== Память ===
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       234Mi       3.6Gi       4.7Mi       104Mi       3.6Gi
+Swap:          856Mi          0B       856Mi
+
+=== Материнская плата ===
+# dmidecode 3.6
+Getting SMBIOS data from sysfs.
+SMBIOS 3.0.0 present.
+
+
+=== BIOS ===
+# dmidecode 3.6
+Getting SMBIOS data from sysfs.
+SMBIOS 3.0.0 present.
+
+Handle 0x0000, DMI type 0, 26 bytes
+BIOS Information
+	Vendor: EFI Development Kit II / OVMF
+	Version: 0.0.0
+	Release Date: 02/06/2015
+	Address: 0xE8000
+	Runtime Size: 96 kB
+	ROM Size: 64 kB
+	Characteristics:
+		BIOS characteristics not supported
+		Targeted content distribution is supported
+		UEFI is supported
+		System is a virtual machine
+	BIOS Revision: 0.0
+
+
+=== Устройства PCI ===
+00:00.0 Host bridge: Red Hat, Inc. QEMU PCIe Host bridge
+00:01.0 Ethernet controller: Red Hat, Inc. Virtio network device
+00:02.0 Display controller: Red Hat, Inc. Virtio 1.0 GPU (rev 01)
+00:03.0 Audio device: Intel Corporation 82801FB/FBM/FR/FW/FRW (ICH6 Family) High Definition Audio Controller (rev 01)
+00:04.0 USB controller: NEC Corporation uPD720200 USB 3.0 Host Controller (rev 03)
+00:05.0 USB controller: Red Hat, Inc. QEMU XHCI Host Controller (rev 01)
+00:06.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:07.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:08.0 Communication controller: Red Hat, Inc. Virtio console
+00:09.0 Unclassified device [00ff]: Red Hat, Inc. Virtio RNG
+
+=== Пользователи ===
+root (UID 0) | root | вход: Mon Dec 21 12:31:14 +0300 2026 | смена пароля: Dec 11, 2026
+user (UID 1000) | user cdrom floppy audio dip video plugdev users netdev | вход: нет данных | смена пароля: Oct 21, 2026
+dev (UID 1001) | dev sudo users | вход: Tue Dec 22 17:54:24 +0300 2026 | смена пароля: Nov 11, 2026
+pds-1 (UID 1002) | pds-1 sudo users | вход: Mon Dec 21 12:35:32 +0300 2026 | смена пароля: Nov 25, 2026
+u1 (UID 1003) | u1 users project | вход: Mon Dec 21 12:32:16 +0300 2026 | смена пароля: Dec 12, 2026
+u2 (UID 1004) | u2 users project | вход: нет данных | смена пароля: Dec 21, 2026
+u3 (UID 1005) | u3 users project | вход: Mon Dec 21 12:29:36 +0300 2026 | смена пароля: Dec 12, 2026
+u4 (UID 1006) | u4 users sec2read | вход: нет данных | смена пароля: Dec 12, 2026
+u5 (UID 1007) | u5 users sec2read | вход: нет данных | смена пароля: Dec 12, 2026
+
+=== Параметры sshd ===
+port 22 (по умолчанию)
+logingracetime 30 (задан явно)
+maxauthtries 2 (задан явно)
+permitrootlogin no (задан явно)
+pubkeyauthentication yes (задан явно)
+passwordauthentication no (задан явно)
+
+=== Топ-5 процессов по памяти ===
+    PID    PPID USER     %MEM COMMAND
+    307       1 root      0.3 systemd-journal
+      1       0 root      0.3 systemd
+    915     695 root      0.3 sshd-session
+    921       1 dev       0.3 systemd
+    365       1 root      0.2 systemd-udevd
+
+=== Подозрительные учётные записи ===
+Пустых паролей и дополнительных UID 0 нет.
+
+=== Файлы с suid ===
+/usr/bin/chfn
+/usr/bin/chsh
+/usr/bin/fusermount3
+/usr/bin/gpasswd
+/usr/bin/mount
+/usr/bin/newgrp
+/usr/bin/passwd
+/usr/bin/su
+/usr/bin/sudo
+/usr/bin/umount
+
+=== Диски ===
+Диск | Байт | Лог. сектор, Б | Лог. секторов | По 512 Б | Модель
+/dev/vda | 17179869184 | 512 | 33554432 | 33554432 | —
+/dev/vdb | 2147483648 | 512 | 4194304 | 4194304 | —
+
+=== Разделы ===
+Раздел | Диск | Размер | Таблица | PARTUUID
+/dev/vda1 | /dev/vda | 16M | gpt | f3954886-f3b1-40cc-812c-9b6086d386e9
+/dev/vda2 | /dev/vda | 884M | gpt | f1beb325-5e5b-4a60-aef1-c6eba8511820
+/dev/vda3 | /dev/vda | 14.3G | gpt | bd2def24-2269-49aa-97c0-d17f639fff6c
+/dev/vda4 | /dev/vda | 857M | gpt | f4119da2-5dcc-4053-9160-ca26327183f8
+/dev/vdb1 | /dev/vdb | 2G | gpt | 38f3209f-91ac-4f47-8566-0619e4252115
+
+=== Файловые системы ===
+PATH="/dev/sr0" TYPE="rom" SIZE="1024M" FSTYPE="—" UUID="—" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vda" TYPE="disk" SIZE="16G" FSTYPE="—" UUID="—" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vda1" TYPE="part" SIZE="16M" FSTYPE="—" UUID="—" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vda2" TYPE="part" SIZE="884M" FSTYPE="vfat" UUID="A135-DB08" LABEL="—" FSSIZE="883.7M" FSUSED="9.6M" FSUSE%="1%"
+PATH="/dev/vda3" TYPE="part" SIZE="14.3G" FSTYPE="ext4" UUID="f96a83b0-2ad1-4a48-9baf-ad1d9f0c3a0e" LABEL="—" FSSIZE="14G" FSUSED="1.6G" FSUSE%="11%"
+PATH="/dev/vda4" TYPE="part" SIZE="857M" FSTYPE="swap" UUID="9b9b12d8-6513-433b-8b07-145996792e55" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vdb" TYPE="disk" SIZE="2G" FSTYPE="—" UUID="—" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vdb1" TYPE="part" SIZE="2G" FSTYPE="ext4" UUID="a4e29167-a234-4e1f-8814-6c1e6402c3ea" LABEL="—" FSSIZE="1.9G" FSUSED="284K" FSUSE%="0%"
+
+Filesystem     Type      Size  Used Avail Use% Mounted on
+/dev/vda3      ext4       14G  1.6G   12G  12% /
+efivarfs       efivarfs  256K   18K  239K   7% /sys/firmware/efi/efivars
+/dev/vda2      vfat      884M  9.6M  875M   2% /boot/efi
+/dev/vdb1      ext4      2.0G  284K  1.9G   1% /mnt/disk1
+
+=== Точки монтирования ===
+/dev/vda3 / ext4 rw,relatime,errors=remount-ro
+/dev/vda2 /boot/efi vfat rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro
+/dev/vdb1 /mnt/disk1 ext4 rw,relatime
+Записи fstab без соответствующего монтирования (кроме swap):
+/dev/sr0 -> /media/cdrom0 (udf,iso9660, user,noauto)
+
+=== LVM ===
+LVM не используется

@@ -1,0 +1,105 @@
+2026-12-22T21:33:00+03:00
+Boot ID: 8e9edd05-1367-4ad2-b54a-53e5dafcde4f
+
+SSH   dev@debian   |   2026-12-22T21:33:00+03:00
+
+$ lvs -a -o name,copy_percent,devices gr03
+  LV                   Cpy%Sync Devices                                    
+  lv_mirror            100.00   lv_mirror_rimage_0(0),lv_mirror_rimage_1(0)
+  [lv_mirror_rimage_0]          /dev/vdg1(1)                               
+  [lv_mirror_rimage_1]          /dev/vdi1(1)                               
+  [lv_mirror_rmeta_0]           /dev/vdg1(0)                               
+  [lv_mirror_rmeta_1]           /dev/vdi1(0)                               
+
+$ vgs -o vg_name,vg_missing_pv_count,vg_free
+  VG   #PV Missing VFree 
+  gr01           0 <1.99g
+  gr02           0     0 
+  gr03           0  1.98g
+
+$ df -hT /mnt/vol1 /mnt/vol2 /mnt/vol3
+Filesystem                 Type  Size  Used Avail Use% Mounted on
+/dev/mapper/gr01-lv_linear ext4  3.9G  800K  3.7G   1% /mnt/vol1
+/dev/mapper/gr02-lv_stripe ext4  3.9G  1.1M  3.7G   1% /mnt/vol2
+/dev/mapper/gr03-lv_mirror ext4  974M  284K  906M   1% /mnt/vol3
+
+$ sha256sum -c mirror.sha256
+/mnt/vol3/survive.txt: OK
+
+
+$ lvs -o lv_name,lv_size gr01
+  LV        LSize
+  lv_linear 4.00g
+
+$ lsblk -e7 -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS
+NAME                         SIZE TYPE FSTYPE      MOUNTPOINTS
+sr0                         1024M rom              
+vda                           16G disk             
+|-vda1                        16M part             
+|-vda2                       884M part vfat        /boot/efi
+|-vda3                      14.3G part ext4        /
+`-vda4                       857M part swap        [SWAP]
+vdb                            2G disk             
+`-vdb1                         2G part ext4        
+vdc                            2G disk             
+`-vdc1                         2G part LVM2_member 
+  `-gr01-lv_linear             4G lvm  ext4        /mnt/vol1
+vdd                            2G disk             
+`-vdd1                         2G part LVM2_member 
+  `-gr01-lv_linear             4G lvm  ext4        /mnt/vol1
+vde                            2G disk             
+`-vde1                         2G part LVM2_member 
+  `-gr02-lv_stripe             4G lvm  ext4        /mnt/vol2
+vdf                            2G disk             
+`-vdf1                         2G part LVM2_member 
+  `-gr02-lv_stripe             4G lvm  ext4        /mnt/vol2
+vdg                            2G disk             
+`-vdg1                         2G part LVM2_member 
+  |-gr03-lv_mirror_rmeta_0     4M lvm              
+  | `-gr03-lv_mirror           1G lvm  ext4        /mnt/vol3
+  `-gr03-lv_mirror_rimage_0    1G lvm              
+    `-gr03-lv_mirror           1G lvm  ext4        /mnt/vol3
+vdh                            2G disk             
+`-vdh1                         2G part LVM2_member 
+  `-gr01-lv_linear             4G lvm  ext4        /mnt/vol1
+vdi                            2G disk             
+`-vdi1                         2G part LVM2_member 
+  |-gr03-lv_mirror_rmeta_1     4M lvm              
+  | `-gr03-lv_mirror           1G lvm  ext4        /mnt/vol3
+  `-gr03-lv_mirror_rimage_1    1G lvm              
+    `-gr03-lv_mirror           1G lvm  ext4        /mnt/vol3
+
+$ blkid /dev/vdb1
+/dev/vdb1: UUID="a4e29167-a234-4e1f-8814-6c1e6402c3ea" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="38f3209f-91ac-4f47-8566-0619e4252115"
+
+$ cat /mnt/vol1/live.txt
+2026-12-22T21:31:54+03:00
+2026-12-22T21:31:57+03:00
+2026-12-22T21:32:00+03:00
+2026-12-22T21:32:03+03:00
+2026-12-22T21:32:06+03:00
+2026-12-22T21:32:09+03:00
+
+$ cat /etc/fstab
+# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a
+# device; this may be used with UUID= as a more robust way to name devices
+# that works even if disks are added and removed. See fstab(5).
+#
+# systemd generates mount units based on this file, see systemd.mount(5).
+# Please run 'systemctl daemon-reload' after making changes here.
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+# / was on /dev/vda3 during installation
+UUID=f96a83b0-2ad1-4a48-9baf-ad1d9f0c3a0e /               ext4    errors=remount-ro 0       1
+# /boot/efi was on /dev/vda2 during installation
+UUID=A135-DB08  /boot/efi       vfat    umask=0077      0       1
+# swap was on /dev/vda4 during installation
+UUID=9b9b12d8-6513-433b-8b07-145996792e55 none            swap    sw              0       0
+/dev/sr0        /media/cdrom0   udf,iso9660 user,noauto     0       0
+
+# ITMO Linux 04
+/dev/mapper/gr01-lv_linear /mnt/vol1 ext4 defaults,nofail,x-systemd.device-timeout=12s 0 2
+/dev/mapper/gr02-lv_stripe /mnt/vol2 ext4 defaults,nofail,x-systemd.device-timeout=12s 0 2
+/dev/mapper/gr03-lv_mirror /mnt/vol3 ext4 defaults,nofail,x-systemd.device-timeout=12s 0 2

@@ -1,0 +1,242 @@
+2026-12-22T17:55:37+03:00
+Boot ID: 753c6ba4-3f38-41e9-b0e2-77dd21d497ff
+
+SSH   dev@debian   |   2026-12-22T17:55:37+03:00
+
+$ lsblk -e7 -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS
+NAME    SIZE TYPE FSTYPE MOUNTPOINTS
+sr0    1024M rom         
+vda      16G disk        
+|-vda1   16M part        
+|-vda2  884M part vfat   /boot/efi
+|-vda3 14.3G part ext4   /
+`-vda4  857M part swap   [SWAP]
+vdb       2G disk        
+`-vdb1    2G part ext4   
+vdc       2G disk        
+vdd       2G disk        
+vde       2G disk        
+vdf       2G disk        
+vdg       2G disk        
+vdh       2G disk        
+vdi       2G disk        
+
+File descriptor 3 (/dev/pts/1) leaked on vgs invocation. Parent PID 841: /bin/bash
+wipefs: invalid offset argument: 'TYPE': Invalid argument
+wipefs: invalid offset argument: 'TYPE': Invalid argument
+d1 -> /dev/vdc
+$ fdisk /dev/vdc  (g, n, Enter × 3, t, Linux LVM, w)
+
+Welcome to fdisk (util-linux 2.41.5).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+Device does not contain a recognized partition table.
+Created a new DOS (MBR) disklabel with disk identifier 0x0d672374.
+
+Command (m for help): Created a new GPT disklabel (GUID: E4CD084B-719E-4349-851A-0E93FFB8BFDD).
+
+Command (m for help): Partition number (1-128, default 1): First sector (2048-4194270, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-4194270, default 4192255): 
+Created a new partition 1 of type 'Linux filesystem' and of size 2 GiB.
+
+Command (m for help): Selected partition 1
+Partition type or alias (type L to list all): Changed type of partition 'Linux filesystem' to 'Linux LVM'.
+
+Command (m for help): The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+
+
+$ pvcreate /dev/vdc1
+File descriptor 3 (/dev/pts/1) leaked on pvcreate invocation. Parent PID 827: /bin/bash
+  Physical volume "/dev/vdc1" successfully created.
+File descriptor 3 (/dev/pts/1) leaked on pvs invocation. Parent PID 916: /bin/bash
+wipefs: invalid offset argument: 'TYPE': Invalid argument
+wipefs: invalid offset argument: 'TYPE': Invalid argument
+d2 -> /dev/vdd
+$ fdisk /dev/vdd  (g, n, Enter × 3, t, Linux LVM, w)
+
+Welcome to fdisk (util-linux 2.41.5).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+Device does not contain a recognized partition table.
+Created a new DOS (MBR) disklabel with disk identifier 0x4aee5232.
+
+Command (m for help): Created a new GPT disklabel (GUID: 34D957C3-FE94-400B-A974-F7919BF30F7F).
+
+Command (m for help): Partition number (1-128, default 1): First sector (2048-4194270, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-4194270, default 4192255): 
+Created a new partition 1 of type 'Linux filesystem' and of size 2 GiB.
+
+Command (m for help): Selected partition 1
+Partition type or alias (type L to list all): Changed type of partition 'Linux filesystem' to 'Linux LVM'.
+
+Command (m for help): The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+
+
+$ pvcreate /dev/vdd1
+File descriptor 3 (/dev/pts/1) leaked on pvcreate invocation. Parent PID 827: /bin/bash
+  Physical volume "/dev/vdd1" successfully created.
+File descriptor 3 (/dev/pts/1) leaked on pvs invocation. Parent PID 994: /bin/bash
+wipefs: invalid offset argument: 'TYPE': Invalid argument
+wipefs: invalid offset argument: 'TYPE': Invalid argument
+d3 -> /dev/vde
+$ fdisk /dev/vde  (g, n, Enter × 3, t, Linux LVM, w)
+
+Welcome to fdisk (util-linux 2.41.5).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+Device does not contain a recognized partition table.
+Created a new DOS (MBR) disklabel with disk identifier 0x158a58b9.
+
+Command (m for help): Created a new GPT disklabel (GUID: 51D77D01-2BCD-48E5-9A8B-9196B9BFB286).
+
+Command (m for help): Partition number (1-128, default 1): First sector (2048-4194270, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-4194270, default 4192255): 
+Created a new partition 1 of type 'Linux filesystem' and of size 2 GiB.
+
+Command (m for help): Selected partition 1
+Partition type or alias (type L to list all): Changed type of partition 'Linux filesystem' to 'Linux LVM'.
+
+Command (m for help): The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+
+
+$ pvcreate /dev/vde1
+File descriptor 3 (/dev/pts/1) leaked on pvcreate invocation. Parent PID 827: /bin/bash
+  Physical volume "/dev/vde1" successfully created.
+File descriptor 3 (/dev/pts/1) leaked on pvs invocation. Parent PID 1072: /bin/bash
+wipefs: invalid offset argument: 'TYPE': Invalid argument
+wipefs: invalid offset argument: 'TYPE': Invalid argument
+d4 -> /dev/vdf
+$ fdisk /dev/vdf  (g, n, Enter × 3, t, Linux LVM, w)
+
+Welcome to fdisk (util-linux 2.41.5).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+Device does not contain a recognized partition table.
+Created a new DOS (MBR) disklabel with disk identifier 0x2d4b2344.
+
+Command (m for help): Created a new GPT disklabel (GUID: E03B13B9-80C3-40FF-8156-C06C4942F104).
+
+Command (m for help): Partition number (1-128, default 1): First sector (2048-4194270, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-4194270, default 4192255): 
+Created a new partition 1 of type 'Linux filesystem' and of size 2 GiB.
+
+Command (m for help): Selected partition 1
+Partition type or alias (type L to list all): Changed type of partition 'Linux filesystem' to 'Linux LVM'.
+
+Command (m for help): The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+
+
+$ pvcreate /dev/vdf1
+File descriptor 3 (/dev/pts/1) leaked on pvcreate invocation. Parent PID 827: /bin/bash
+  Physical volume "/dev/vdf1" successfully created.
+File descriptor 3 (/dev/pts/1) leaked on pvs invocation. Parent PID 1150: /bin/bash
+wipefs: invalid offset argument: 'TYPE': Invalid argument
+wipefs: invalid offset argument: 'TYPE': Invalid argument
+d5 -> /dev/vdg
+$ fdisk /dev/vdg  (g, n, Enter × 3, t, Linux LVM, w)
+
+Welcome to fdisk (util-linux 2.41.5).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+Device does not contain a recognized partition table.
+Created a new DOS (MBR) disklabel with disk identifier 0xc8432466.
+
+Command (m for help): Created a new GPT disklabel (GUID: B615B9E5-B9F0-4722-A00D-98A12D6A249D).
+
+Command (m for help): Partition number (1-128, default 1): First sector (2048-4194270, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-4194270, default 4192255): 
+Created a new partition 1 of type 'Linux filesystem' and of size 2 GiB.
+
+Command (m for help): Selected partition 1
+Partition type or alias (type L to list all): Changed type of partition 'Linux filesystem' to 'Linux LVM'.
+
+Command (m for help): The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+
+
+$ pvcreate /dev/vdg1
+File descriptor 3 (/dev/pts/1) leaked on pvcreate invocation. Parent PID 827: /bin/bash
+  Physical volume "/dev/vdg1" successfully created.
+File descriptor 3 (/dev/pts/1) leaked on pvs invocation. Parent PID 1228: /bin/bash
+wipefs: invalid offset argument: 'TYPE': Invalid argument
+wipefs: invalid offset argument: 'TYPE': Invalid argument
+d6 -> /dev/vdh
+$ fdisk /dev/vdh  (g, n, Enter × 3, t, Linux LVM, w)
+
+Welcome to fdisk (util-linux 2.41.5).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+Device does not contain a recognized partition table.
+Created a new DOS (MBR) disklabel with disk identifier 0xb51d93e7.
+
+Command (m for help): Created a new GPT disklabel (GUID: B31684EF-0FAB-4D95-9352-F74CFD702BB4).
+
+Command (m for help): Partition number (1-128, default 1): First sector (2048-4194270, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-4194270, default 4192255): 
+Created a new partition 1 of type 'Linux filesystem' and of size 2 GiB.
+
+Command (m for help): Selected partition 1
+Partition type or alias (type L to list all): Changed type of partition 'Linux filesystem' to 'Linux LVM'.
+
+Command (m for help): The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+
+
+$ pvcreate /dev/vdh1
+File descriptor 3 (/dev/pts/1) leaked on pvcreate invocation. Parent PID 827: /bin/bash
+  Physical volume "/dev/vdh1" successfully created.
+File descriptor 3 (/dev/pts/1) leaked on pvs invocation. Parent PID 1306: /bin/bash
+wipefs: invalid offset argument: 'TYPE': Invalid argument
+wipefs: invalid offset argument: 'TYPE': Invalid argument
+d7 -> /dev/vdi
+$ fdisk /dev/vdi  (g, n, Enter × 3, t, Linux LVM, w)
+
+Welcome to fdisk (util-linux 2.41.5).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+Device does not contain a recognized partition table.
+Created a new DOS (MBR) disklabel with disk identifier 0x2f943231.
+
+Command (m for help): Created a new GPT disklabel (GUID: 2617CE82-94AC-48FD-84C2-58D1CADD7AB7).
+
+Command (m for help): Partition number (1-128, default 1): First sector (2048-4194270, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-4194270, default 4192255): 
+Created a new partition 1 of type 'Linux filesystem' and of size 2 GiB.
+
+Command (m for help): Selected partition 1
+Partition type or alias (type L to list all): Changed type of partition 'Linux filesystem' to 'Linux LVM'.
+
+Command (m for help): The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+
+
+$ pvcreate /dev/vdi1
+File descriptor 3 (/dev/pts/1) leaked on pvcreate invocation. Parent PID 827: /bin/bash
+  Physical volume "/dev/vdi1" successfully created.
+File descriptor 3 (/dev/pts/1) leaked on pvs invocation. Parent PID 1384: /bin/bash
+
+SSH   dev@debian   |   2026-12-22T17:55:39+03:00
+
+$ pvs -o pv_name,pv_uuid,pv_size
+File descriptor 3 (/dev/pts/1) leaked on pvs invocation. Parent PID 827: /bin/bash
+  PV         PV UUID                                PSize 
+  /dev/vdc1  L2vmN8-hyxz-FhjV-lxym-KIRn-8P79-dvf9a2 <2.00g
+  /dev/vdd1  4YQJjo-g01p-b4g0-7ace-ugJ8-yCfZ-HvgL3N <2.00g
+  /dev/vde1  nHGscc-zGCR-3mtI-mu7u-4NxD-C3MO-3XJSB2 <2.00g
+  /dev/vdf1  70iNte-ZP9i-XKN3-oddX-4swA-10fw-rmts8U <2.00g
+  /dev/vdg1  XM1FwU-qqGJ-u6Fp-Ihn7-yiIh-8dGr-2zHni9 <2.00g
+  /dev/vdh1  EGVaIM-3NM6-2eHp-X5ad-YDcZ-cZl9-DiiPhW <2.00g
+  /dev/vdi1  g8tfNx-bMRH-TxDi-aHZ7-ZwY1-WRMG-3v4HQn <2.00g
+
+
