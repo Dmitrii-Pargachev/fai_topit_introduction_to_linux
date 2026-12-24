@@ -1,0 +1,114 @@
+Инвентаризация v3 | режим: sudo | пользователь: pds-1
+
+=== Дата и рабочий каталог ===
+Mon Dec 21 12:34:49 MSK 2026
+/home/pds-1/linux-labs/lab03
+
+=== Ядро и разрядность ===
+Linux debian 6.12.113+deb13-arm64 #1 SMP Debian 6.12.113-1 (2026-10-15) aarch64 GNU/Linux
+
+=== Версия ОС ===
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.7
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+
+=== Процессор ===
+Architecture:                            aarch64
+Vendor ID:                               Apple
+Model name:                              -
+Логических ядер: 6
+
+=== Кэш ===
+нет данных
+
+=== Память ===
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       269Mi       3.6Gi       4.7Mi       144Mi       3.6Gi
+Swap:          856Mi          0B       856Mi
+
+=== Материнская плата ===
+# dmidecode 3.6
+Getting SMBIOS data from sysfs.
+SMBIOS 3.0.0 present.
+
+
+=== BIOS ===
+# dmidecode 3.6
+Getting SMBIOS data from sysfs.
+SMBIOS 3.0.0 present.
+
+Handle 0x0000, DMI type 0, 26 bytes
+BIOS Information
+	Vendor: EFI Development Kit II / OVMF
+	Version: 0.0.0
+	Release Date: 02/06/2015
+	Address: 0xE8000
+	Runtime Size: 96 kB
+	ROM Size: 64 kB
+	Characteristics:
+		BIOS characteristics not supported
+		Targeted content distribution is supported
+		UEFI is supported
+		System is a virtual machine
+	BIOS Revision: 0.0
+
+
+=== Устройства PCI ===
+00:00.0 Host bridge: Red Hat, Inc. QEMU PCIe Host bridge
+00:01.0 Ethernet controller: Red Hat, Inc. Virtio network device
+00:02.0 Display controller: Red Hat, Inc. Virtio 1.0 GPU (rev 01)
+00:03.0 Audio device: Intel Corporation 82801FB/FBM/FR/FW/FRW (ICH6 Family) High Definition Audio Controller (rev 01)
+00:04.0 USB controller: NEC Corporation uPD720200 USB 3.0 Host Controller (rev 03)
+00:05.0 USB controller: Red Hat, Inc. QEMU XHCI Host Controller (rev 01)
+00:06.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:07.0 Communication controller: Red Hat, Inc. Virtio console
+00:08.0 Unclassified device [00ff]: Red Hat, Inc. Virtio RNG
+
+=== Пользователи ===
+root (UID 0) | root | вход: Mon Dec 21 12:31:14 +0300 2026 | смена пароля: Dec 11, 2026
+user (UID 1000) | user cdrom floppy audio dip video plugdev users netdev | вход: нет данных | смена пароля: Oct 21, 2026
+dev (UID 1001) | dev sudo users | вход: Mon Dec 21 12:30:50 +0300 2026 | смена пароля: Nov 11, 2026
+pds-1 (UID 1002) | pds-1 sudo users | вход: Mon Dec 21 12:33:30 +0300 2026 | смена пароля: Nov 25, 2026
+u1 (UID 1003) | u1 users project | вход: Mon Dec 21 12:32:16 +0300 2026 | смена пароля: Dec 12, 2026
+u2 (UID 1004) | u2 users project | вход: нет данных | смена пароля: Dec 21, 2026
+u3 (UID 1005) | u3 users project | вход: Mon Dec 21 12:29:36 +0300 2026 | смена пароля: Dec 12, 2026
+u4 (UID 1006) | u4 users sec2read | вход: нет данных | смена пароля: Dec 12, 2026
+u5 (UID 1007) | u5 users sec2read | вход: нет данных | смена пароля: Dec 12, 2026
+
+=== Параметры sshd ===
+port 22 (по умолчанию)
+logingracetime 30 (задан явно)
+maxauthtries 2 (задан явно)
+permitrootlogin no (задан явно)
+pubkeyauthentication yes (задан явно)
+passwordauthentication no (задан явно)
+
+=== Топ-5 процессов по памяти ===
+    PID    PPID USER     %MEM COMMAND
+    311       1 root      0.5 systemd-journal
+      1       0 root      0.3 systemd
+    990       1 dev       0.3 systemd
+    952     701 root      0.3 sshd-session
+   1755     701 root      0.3 sshd-session
+
+=== Подозрительные учётные записи ===
+Пустых паролей и дополнительных UID 0 нет.
+
+=== Файлы с suid ===
+/usr/bin/chfn
+/usr/bin/chsh
+/usr/bin/fusermount3
+/usr/bin/gpasswd
+/usr/bin/mount
+/usr/bin/newgrp
+/usr/bin/passwd
+/usr/bin/su
+/usr/bin/sudo
+/usr/bin/umount

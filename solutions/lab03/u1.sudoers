@@ -1,0 +1,1 @@
+u1 ALL=(root) /usr/bin/passwd u2, /usr/bin/passwd u3, /usr/bin/passwd u4, /usr/bin/passwd u5

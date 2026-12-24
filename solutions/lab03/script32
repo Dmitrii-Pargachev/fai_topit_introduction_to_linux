@@ -1,0 +1,8 @@
+#!/bin/bash
+set -eu
+while true; do
+    # После выхода из SSH родитель может смениться.
+    parent=$(ps -o ppid= -p "$$")
+    printf '%(%F %T)T PID=%s PPID=%d\n' -1 "$$" "$parent" >> "$HOME/script32.log"
+    sleep 2
+done

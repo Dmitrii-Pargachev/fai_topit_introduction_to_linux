@@ -1,0 +1,23 @@
+#!/bin/bash
+# Создание учебных пользователей: ./script31 количество начальный_номер
+set -euo pipefail
+if (( $# != 2 )); then
+    echo 'Usage: script31 COUNT START' >&2; exit 2
+fi
+if (( EUID != 0 )); then
+    echo 'Запустите от root или через sudo' >&2; exit 1
+fi
+if [[ ! $1 =~ ^[1-9][0-9]{0,2}$ || ! $2 =~ ^[1-9][0-9]{0,5}$ ]]; then
+    echo 'COUNT: 1..999; START: 1..999999 (без ведущих нулей)' >&2; exit 2
+fi
+count=$1; start=$2
+for (( n=start; n<start+count; n++ )); do
+    user="u$n"
+    if getent passwd "$user" >/dev/null; then
+        printf 'SKIP %s: already exists\n' "$user"
+        continue
+    fi
+    adduser --disabled-password --gecos '' "$user"
+    printf '%s:DerParol%s\n' "$user" "$n" | chpasswd
+    printf 'OK %s\n' "$user"
+done 
