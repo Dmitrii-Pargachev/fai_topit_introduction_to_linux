@@ -1,0 +1,28 @@
+$ docker pull -q nginx
+docker.io/library/nginx:latest
+$ docker image inspect --format {{.RepoTags}} {{.Architecture}} {{.Size}} nginx
+[nginx:latest] arm64 259119039
+$ docker pull -q ubuntu
+docker.io/library/ubuntu:latest
+$ docker image inspect --format {{.RepoTags}} {{.Architecture}} {{.Size}} ubuntu
+[ubuntu:latest] arm64 177468303
+$ docker pull -q ubuntu:24.04
+docker.io/library/ubuntu:24.04
+$ docker image inspect --format {{.RepoTags}} {{.Architecture}} {{.Size}} ubuntu:24.04
+[ubuntu:24.04] arm64 139427041
+$ docker pull -q mysql:8.0
+docker.io/library/mysql:8.0
+$ docker image inspect --format {{.RepoTags}} {{.Architecture}} {{.Size}} mysql:8.0
+[mysql:8.0] arm64 1077074832
+$ docker pull -q wordpress:6.8-php8.3-apache
+docker.io/library/wordpress:6.8-php8.3-apache
+$ docker image inspect --format {{.RepoTags}} {{.Architecture}} {{.Size}} wordpress:6.8-php8.3-apache
+[wordpress:6.8-php8.3-apache] arm64 1052262275
+$ docker images
+IMAGE                         ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-world:latest            8c1bdbe92e92       22.6kB         10.3kB   U
+mysql:8.0                     7dcddc01f13b       1.09GB          245MB
+nginx:latest                  d7651a0bea49        262MB         65.2MB
+ubuntu:24.04                  541f4bc68ba6        141MB         30.9MB
+ubuntu:latest                 a8417def3fc3        181MB         44.9MB
+wordpress:6.8-php8.3-apache   30bff39330d1       1.06GB          263MB

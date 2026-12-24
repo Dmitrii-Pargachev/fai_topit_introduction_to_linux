@@ -1,0 +1,68 @@
+$ ./script_passport_v5.sh
+Готово: PASSPORT/inventory.txt (root)
+exit=0
+$ sed -n /^=== Docker ===/,$p PASSPORT/inventory.txt
+=== Docker ===
+Служба docker: active
+Клиент: 29.10.2 | Сервер: 29.10.2
+Репозиторий | Тег | ID | Размер
+my-ubuntu | 1.0 | b0b812446f03 | 141MB
+nginx | latest | d7651a0bea49 | 262MB
+ubuntu | 24.04 | 541f4bc68ba6 | 141MB
+mysql | 8.0 | 7dcddc01f13b | 1.09GB
+hello-world | latest | 8c1bdbe92e92 | 22.6kB
+wordpress | 6.8-php8.3-apache | 30bff39330d1 | 1.06GB
+ubuntu | latest | a8417def3fc3 | 181MB
+ID | Имя | Образ | Статус | Порты
+e9b39ba1ecac | wp_web | wordpress:6.8-php8.3-apache | Up 6 seconds | 127.0.0.1:8080->80/tcp
+b090a7e14539 | wp_db | mysql:8.0 | Up 6 seconds | 3306/tcp, 33060/tcp
+
+$ systemctl stop docker docker.socket
+$ systemctl is-active docker
+inactive
+$ ./script_passport_v5.sh PASSPORT/stopped.txt
+Готово: PASSPORT/stopped.txt (root)
+exit=0
+$ grep -A1 === Docker === PASSPORT/stopped.txt
+=== Docker ===
+Docker установлен, служба не запущена
+$ systemctl start docker
+$ systemctl is-active docker
+active
+
+$ runuser -u u1 -- bash -s < script_passport_v5.sh
+Ошибка: Нужны root или членство в группе sudo.
+u1 exit=1
+$ timeout --preserve-status -s INT 0.1 ./script_passport_v5.sh interrupted.txt
+SIGINT exit=130
+$ ls -A PASSPORT/tmp
+$ cat PASSPORT/log/report.log
+2026-12-22T23:40:52+03:00 v5 user=root mode=root report=PASSPORT/absent.txt
+2026-12-22T23:49:55+03:00 v5 user=root mode=root report=PASSPORT/inventory.txt
+2026-12-22T23:49:57+03:00 v5 user=root mode=root report=PASSPORT/stopped.txt
+MySQL SELECT 1: OK
+
+$ docker ps --format {{.Names}} {{.Status}} {{.Ports}}
+wp_web Up 2 seconds 127.0.0.1:8080->80/tcp
+wp_db Up 2 seconds 3306/tcp, 33060/tcp
+$ docker inspect -f {{.Name}} {{.HostConfig.RestartPolicy.Name}} OOM={{.State.OOMKilled}} wp_db wp_web
+/wp_db unless-stopped OOM=false
+/wp_web unless-stopped OOM=false
+$ curl -IsS http://localhost:8080
+HTTP/1.1 200 OK
+Date: Tue, 22 Dec 2026 20:50:01 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Link: <http://127.0.0.1:8080/index.php?rest_route=/>; rel="https://api.w.org/"
+Content-Type: text/html; charset=UTF-8
+
+$ curl -fsS http://127.0.0.1:8080/wp-content/uploads/lab05.txt
+ITMO Linux 05 / wp-content
+$ df -h /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda3        14G  5.0G  8.3G  38% /
+$ install -m 755 -o dev -g dev script_passport_v5.sh /home/dev/linux-labs/lab05/script_passport_v5.sh
+$ install -m 644 -o dev -g dev build/Dockerfile /home/dev/linux-labs/lab05/Dockerfile
+$ sha256sum script_passport_v5.sh /home/dev/linux-labs/lab05/script_passport_v5.sh
+b7565a8d9d8596003929647c22cdaebeb7781bacfaff0244dec46b2506d50f55  script_passport_v5.sh
+b7565a8d9d8596003929647c22cdaebeb7781bacfaff0244dec46b2506d50f55  /home/dev/linux-labs/lab05/script_passport_v5.sh

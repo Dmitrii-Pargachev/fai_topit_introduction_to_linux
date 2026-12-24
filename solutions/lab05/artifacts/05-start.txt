@@ -1,0 +1,120 @@
+$ docker image inspect --format {{.RepoTags}} {{.Architecture}} {{.Os}} mysql:8.0 wordpress:6.8-php8.3-apache
+[mysql:8.0] arm64 linux
+[wordpress:6.8-php8.3-apache] arm64 linux
+$ docker network create wp_net
+7517e487b11cb1c96aea906ef9210681bd49f243fb586e6e7a363866c7d1585a
+$ mkdir -p /wp/db_data /wp/wp_data
+$ ls -la /wp
+total 16
+drwx------  4 root root 4096 Dec 22 23:45 .
+drwxr-xr-x 20 root root 4096 Dec 22 23:45 ..
+drwx------  2 root root 4096 Dec 22 23:45 db_data
+drwx------  2 root root 4096 Dec 22 23:45 wp_data
+$ docker network ls
+NETWORK ID     NAME      DRIVER    SCOPE
+b68ab5d85025   bridge    bridge    local
+3aaa8a95aee7   host      host      local
+31d4cef0c049   none      null      local
+7517e487b11c   wp_net    bridge    local
+$ docker run -d --name wp_db --network wp_net -v /wp/db_data:/var/lib/mysql -e MYSQL_ROOT_PASSWORD="$DB_ROOT" -e MYSQL_DATABASE=wordpress -e MYSQL_USER=wpuser -e MYSQL_PASSWORD="$DB_PASS" mysql:8.0
+6e48f2f819c7ad5671a545f29ba0f33d9629607dd9c6157ffb4f0b394132bdf5
+$ docker run -d --name wp_web --network wp_net -p 127.0.0.1:8080:80 -v /wp/wp_data:/var/www/html/wp-content -e WORDPRESS_DB_HOST=wp_db -e WORDPRESS_DB_NAME=wordpress -e WORDPRESS_DB_USER=wpuser -e WORDPRESS_DB_PASSWORD="$DB_PASS" wordpress:6.8-php8.3-apache
+e8722c384c14ab83ceae8cb82f81d7e19ca39952e638cd45a7e4f880d3c885bc
+MySQL SELECT 1: OK
+
+$ docker ps --format {{.ID}} {{.Names}} {{.Image}} {{.Status}} {{.Ports}}
+e8722c384c14 wp_web wordpress:6.8-php8.3-apache Up 12 seconds 127.0.0.1:8080->80/tcp
+6e48f2f819c7 wp_db mysql:8.0 Up 12 seconds 3306/tcp, 33060/tcp
+$ docker stats --no-stream
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O         PIDS
+e8722c384c14   wp_web    0.01%     38.28MiB / 3.822GiB   0.98%     1.07kB / 126B   74.4MB / 83.1MB   6
+6e48f2f819c7   wp_db     3.02%     358.4MiB / 3.822GiB   9.16%     1.29kB / 126B   188kB / 254MB     39
+$ docker exec wp_web getent hosts wp_db
+172.18.0.2      wp_db
+$ curl -sSI http://localhost:8080
+HTTP/1.1 302 Found
+Date: Tue, 22 Dec 2026 20:45:27 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+X-Redirect-By: WordPress
+Location: http://localhost:8080/wp-admin/install.php
+Content-Type: text/html; charset=UTF-8
+
+$ docker ps
+CONTAINER ID   IMAGE                         COMMAND                  CREATED          STATUS          PORTS                    NAMES
+e8722c384c14   wordpress:6.8-php8.3-apache   "docker-entrypoint.s…"   15 seconds ago   Up 14 seconds   127.0.0.1:8080->80/tcp   wp_web
+6e48f2f819c7   mysql:8.0                     "docker-entrypoint.s…"   16 seconds ago   Up 15 seconds   3306/tcp, 33060/tcp      wp_db
+$ docker inspect -f {{.Name}} {{range .Mounts}}{{.Type}} {{.Source}} -> {{.Destination}} {{end}} wp_db wp_web
+/wp_db bind /wp/db_data -> /var/lib/mysql
+/wp_web volume /var/lib/docker/volumes/ea33fecce408a0dff668de36c77ed59e7de73a6573a9a59b0586117bf4d5b25a/_data -> /var/www/html bind /wp/wp_data -> /var/www/html/wp-content
+$ curl -X POST http://127.0.0.1:8080/wp-admin/install.php?step=2 (пароль не выводится)
+<h1>Success!</h1>
+<p>WordPress has been installed. Thank you, and enjoy!</p>
+$ docker exec -i wp_web php < publish.php
+4
+
+$ docker exec wp_db sh -c MYSQL_PWD="$MYSQL_PASSWORD" mysql -u"$MYSQL_USER" "$MYSQL_DATABASE" -e "SELECT ID,post_title,post_status FROM wp_posts WHERE post_type=0x706f7374;"
+ID	post_title	post_status
+1	Hello world!	publish
+4	??? Docker ?????? ?????? ?????	publish
+$ curl -fsSI http://127.0.0.1:8080/?p=4
+HTTP/1.1 200 OK
+Date: Tue, 22 Dec 2026 20:45:30 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+X-Pingback: http://127.0.0.1:8080/xmlrpc.php
+Link: <http://127.0.0.1:8080/index.php?rest_route=/>; rel="https://api.w.org/"
+Link: <http://127.0.0.1:8080/index.php?rest_route=/wp/v2/posts/4>; rel="alternate"; title="JSON"; type="application/json"
+Link: <http://127.0.0.1:8080/?p=4>; rel=shortlink
+Content-Type: text/html; charset=UTF-8
+
+Где Docker хранит данные сайта
+$ curl -fsS http://127.0.0.1:8080/wp-content/uploads/lab05.txt
+Ошибка в строке 9, код 22
+curl: (22) The requested URL returned error: 403
+
+2026-12-22T23:46:09+03:00
+$ docker exec wp_web ls -ld wp-content wp-content/uploads wp-content/uploads/lab05.txt
+drwxr-xr-x 5 www-data www-data 4096 Dec 22 20:45 wp-content
+drwx------ 2 root     root     4096 Dec 22 20:45 wp-content/uploads
+-rw------- 1 root     root       27 Dec 22 20:45 wp-content/uploads/lab05.txt
+$ docker exec wp_web chown www-data:www-data wp-content/uploads wp-content/uploads/lab05.txt
+$ docker exec wp_web chmod 755 wp-content/uploads
+$ docker exec wp_web chmod 644 wp-content/uploads/lab05.txt
+$ docker exec wp_web ls -ld wp-content wp-content/uploads wp-content/uploads/lab05.txt
+drwxr-xr-x 5 www-data www-data 4096 Dec 22 20:45 wp-content
+drwxr-xr-x 2 www-data www-data 4096 Dec 22 20:45 wp-content/uploads
+-rw-r--r-- 1 www-data www-data   27 Dec 22 20:45 wp-content/uploads/lab05.txt
+
+cat: postid: No such file or directory
+Ошибка в строке 22, код 1
+
+2026-12-22T23:46:43+03:00
+
+$ docker exec wp_db sh -c MYSQL_PWD="$MYSQL_PASSWORD" mysql --default-character-set=utf8mb4 -u"$MYSQL_USER" "$MYSQL_DATABASE" -e "SELECT ID,post_title,post_status FROM wp_posts WHERE post_type=0x706f7374;"
+ID	post_title	post_status
+1	Hello world!	publish
+4	Где Docker хранит данные сайта	publish
+$ curl -fsSI http://127.0.0.1:8080/?p=4
+HTTP/1.1 200 OK
+Date: Tue, 22 Dec 2026 20:46:43 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+X-Pingback: http://127.0.0.1:8080/xmlrpc.php
+Link: <http://127.0.0.1:8080/index.php?rest_route=/>; rel="https://api.w.org/"
+Link: <http://127.0.0.1:8080/index.php?rest_route=/wp/v2/posts/4>; rel="alternate"; title="JSON"; type="application/json"
+Link: <http://127.0.0.1:8080/?p=4>; rel=shortlink
+Content-Type: text/html; charset=UTF-8
+
+Где Docker хранит данные сайта
+$ curl -fsS http://127.0.0.1:8080/wp-content/uploads/lab05.txt
+ITMO Linux 05 / wp-content
+$ docker exec wp_web php -r require "/var/www/html/wp-includes/version.php"; echo $wp_version, PHP_EOL;
+6.8.3
+
+Google Chrome · macOS
+GET http://127.0.0.1:8080/?p=4   HTTP 200
+ID 4   Где Docker хранит данные сайта
+2026-12-22T20:45:30

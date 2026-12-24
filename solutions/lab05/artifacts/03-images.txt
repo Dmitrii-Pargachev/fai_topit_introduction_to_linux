@@ -1,0 +1,310 @@
+2026-12-22T23:42:54+03:00
+$ docker run -dit --name base ubuntu
+60be8d11095ef3e72d1051c9fde798480a0f5f9f2f9d6c376840c8c29f93fb03
+$ docker exec -it base bash
+apt-get update && apt-get install -y nano
+which nano
+exit
+apt-get update && apt-get install -y nano
+which nano
+exit
+root@60be8d11095e:/# apt-get update && apt-get install -y nano
+Get:1 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
+Get:2 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Get:3 http://security.ubuntu.com/ubuntu resolute-security/multiverse arm64 Packages [72.2 kB]
+Get:4 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:5 http://security.ubuntu.com/ubuntu resolute-security/restricted arm64 Packages [1141 kB]
+Get:6 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:7 http://archive.ubuntu.com/ubuntu resolute/universe arm64 Packages [19.9 MB]
+Get:8 http://security.ubuntu.com/ubuntu resolute-security/universe arm64 Packages [742 kB]
+Get:9 http://security.ubuntu.com/ubuntu resolute-security/main arm64 Packages [1123 kB]
+Get:10 http://archive.ubuntu.com/ubuntu resolute/main arm64 Packages [1860 kB]
+Get:11 http://archive.ubuntu.com/ubuntu resolute/restricted arm64 Packages [231 kB]
+Get:12 http://archive.ubuntu.com/ubuntu resolute/multiverse arm64 Packages [298 kB]
+Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/main arm64 Packages [1417 kB]
+Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/universe arm64 Packages [989 kB]
+Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/restricted arm64 Packages [1362 kB]
+Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse arm64 Packages [59.4 kB]
+Get:17 http://archive.ubuntu.com/ubuntu resolute-backports/universe arm64 Packages [3304 B]
+Fetched 29.8 MB in 3s (9943 kB/s)
+Reading package lists... Done
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Solving dependencies... Done
+Suggested packages:
+  hunspell
+The following NEW packages will be installed:
+  nano
+0 upgraded, 1 newly installed, 0 to remove and 26 not upgraded.
+Need to get 288 kB of archives.
+After this operation, 934 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu resolute-updates/main arm64 nano arm64 8.7.1-1ubuntu0.1 [288 kB]
+Fetched 288 kB in 0s (960 kB/s)
+debconf: unable to initialize frontend: Dialog
+debconf: (No usable dialog-like program is installed, so the dialog based frontend cannot be used. at /usr/share/perl5/Debconf/FrontEnd/Dialog.pm line 79, <STDIN> line 1.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/aarch64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/aarch64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/aarch64-linux-gnu/perl-base /usr/lib/aarch64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 1.)
+debconf: falling back to frontend: Teletype
+Selecting previously unselected package nano.
+(Reading database ... 7785 files and directories currently installed.)
+Preparing to unpack .../nano_8.7.1-1ubuntu0.1_arm64.deb ...
+Unpacking nano (8.7.1-1ubuntu0.1) ...
+Setting up nano (8.7.1-1ubuntu0.1) ...
+update-alternatives: using /bin/nano to provide /usr/bin/editor (editor) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/editor.1.gz because associated file /usr/share/man/man1/nano.1.gz (of link group editor) does not exist
+update-alternatives: using /bin/nano to provide /usr/bin/pico (pico) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/pico.1.gz because associated file /usr/share/man/man1/nano.1.gz (of link group pico) does not exist
+root@60be8d11095e:/#
+Ошибка в строке 18, код 129
+
+2026-12-22T23:44:21+03:00
+$ docker ps -a
+CONTAINER ID   IMAGE     COMMAND       CREATED              STATUS              PORTS     NAMES
+60be8d11095e   ubuntu    "/bin/bash"   About a minute ago   Up About a minute             base
+$ docker top base -eo pid,ppid,stat,tty,comm,args
+PID                 PPID                STAT                TT                  COMMAND             COMMAND
+4083                4059                Ss+                 pts/0               bash                /bin/bash
+4142                4059                Ss+                 ?                   bash                bash
+$ docker exec base which nano
+/usr/bin/nano
+$ docker exec base dpkg-query -W nano
+nano	8.7.1-1ubuntu0.1
+$ docker exec base dpkg --audit
+
+2026-12-22T23:44:44+03:00
+$ kill -HUP 4142
+$ docker exec base dpkg-query -W nano
+nano	8.7.1-1ubuntu0.1
+$ docker exec base which nano
+/usr/bin/nano
+
+$ docker diff base | head -20
+C /usr
+C /usr/bin
+A /usr/bin/editor
+A /usr/bin/nano
+A /usr/bin/pico
+A /usr/bin/rnano
+C /usr/share
+C /usr/share/lintian
+C /usr/share/lintian/overrides
+A /usr/share/lintian/overrides/nano
+C /usr/share/info
+A /usr/share/info/nano.info.gz
+A /usr/share/nano
+A /usr/share/nano/nanohelp.nanorc
+A /usr/share/nano/asm.nanorc
+A /usr/share/nano/c.nanorc
+A /usr/share/nano/changelog.nanorc
+A /usr/share/nano/default.nanorc
+A /usr/share/nano/email.nanorc
+A /usr/share/nano/man.nanorc
+A /usr/bin/nano
+$ docker run --rm ubuntu which nano
+which nano exit=1
+
+$ docker commit base my_ubuntu_nano
+sha256:5a10cbf126028fdf297d9f892db24b3880dcf5a401cc6d4a4ff35c74a436c3d4
+$ docker run --rm my_ubuntu_nano which nano
+/usr/bin/nano
+$ docker rm -f base
+base
+$ docker run --rm my_ubuntu_nano which nano
+/usr/bin/nano
+$ docker image history my_ubuntu_nano
+IMAGE          CREATED         CREATED BY                                      SIZE      COMMENT
+5a10cbf12602   2 seconds ago   /bin/bash                                       49.8MB
+a8417def3fc3   4 weeks ago     umoci raw add-layer --image /home/buildd/roc…   12.3kB    Add rock control metadata
+<missing>      4 weeks ago     umoci config --image /home/buildd/rockcraft-…   0B        Set annotations
+<missing>      4 weeks ago     umoci config --image /home/buildd/rockcraft-…   0B        Set labels
+<missing>      4 weeks ago     umoci config --image /home/buildd/rockcraft-…   0B        Set default PATH for bare-based rock
+<missing>      4 weeks ago     umoci config --image /home/buildd/rockcraft-…   0B        Set default commands
+<missing>      4 weeks ago     umoci config --image /home/buildd/rockcraft-…   0B        Set entrypoint
+<missing>      4 weeks ago     umoci raw add-layer --image /home/buildd/roc…   136MB
+$ docker build -t my-ubuntu:1.0 .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 195B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+#4 resolve docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09 0.0s done
+#4 DONE 0.0s
+
+#5 [2/2] RUN apt-get update && apt-get install -y --no-install-recommends nano iputils-ping     && rm -rf /var/lib/apt/lists/*
+#5 0.571 Get:1 http://ports.ubuntu.com/ubuntu-ports noble InRelease [256 kB]
+#5 1.171 Get:2 http://ports.ubuntu.com/ubuntu-ports noble-updates InRelease [126 kB]
+#5 1.328 Get:3 http://ports.ubuntu.com/ubuntu-ports noble-backports InRelease [126 kB]
+#5 1.479 Get:4 http://ports.ubuntu.com/ubuntu-ports noble-security InRelease [126 kB]
+#5 1.719 Get:5 http://ports.ubuntu.com/ubuntu-ports noble/multiverse arm64 Packages [274 kB]
+#5 1.818 Get:6 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 Packages [19.0 MB]
+#5 4.416 Get:7 http://ports.ubuntu.com/ubuntu-ports noble/restricted arm64 Packages [113 kB]
+#5 4.431 Get:8 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 Packages [1776 kB]
+#5 4.632 Get:9 http://ports.ubuntu.com/ubuntu-ports noble-updates/multiverse arm64 Packages [117 kB]
+#5 4.734 Get:10 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 Packages [2327 kB]
+#5 4.931 Get:11 http://ports.ubuntu.com/ubuntu-ports noble-updates/restricted arm64 Packages [3893 kB]
+#5 5.423 Get:12 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 Packages [2052 kB]
+#5 5.667 Get:13 http://ports.ubuntu.com/ubuntu-ports noble-backports/universe arm64 Packages [40.8 kB]
+#5 5.669 Get:14 http://ports.ubuntu.com/ubuntu-ports noble-backports/main arm64 Packages [78.1 kB]
+#5 5.677 Get:15 http://ports.ubuntu.com/ubuntu-ports noble-backports/multiverse arm64 Packages [669 B]
+#5 5.678 Get:16 http://ports.ubuntu.com/ubuntu-ports noble-security/restricted arm64 Packages [3639 kB]
+#5 6.122 Get:17 http://ports.ubuntu.com/ubuntu-ports noble-security/multiverse arm64 Packages [122 kB]
+#5 6.126 Get:18 http://ports.ubuntu.com/ubuntu-ports noble-security/main arm64 Packages [1708 kB]
+#5 6.373 Get:19 http://ports.ubuntu.com/ubuntu-ports noble-security/universe arm64 Packages [1755 kB]
+#5 6.761 Fetched 37.6 MB in 7s (5714 kB/s)
+#5 6.761 Reading package lists...
+#5 7.647 Reading package lists...
+#5 8.538 Building dependency tree...
+#5 8.753 Reading state information...
+#5 9.022 The following additional packages will be installed:
+#5 9.022   libcap2-bin
+#5 9.024 Suggested packages:
+#5 9.024   hunspell
+#5 9.024 Recommended packages:
+#5 9.024   libpam-cap
+#5 9.051 The following NEW packages will be installed:
+#5 9.052   iputils-ping libcap2-bin nano
+#5 11.42 0 upgraded, 3 newly installed, 0 to remove and 4 not upgraded.
+#5 11.42 Need to get 360 kB of archives.
+#5 11.42 After this operation, 1401 kB of additional disk space will be used.
+#5 11.42 Get:1 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libcap2-bin arm64 1:2.66-5ubuntu2.4 [33.5 kB]
+#5 11.91 Get:2 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 iputils-ping arm64 3:20240117-1ubuntu0.1 [44.6 kB]
+#5 12.07 Get:3 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 nano arm64 7.2-2ubuntu0.2 [281 kB]
+#5 12.43 debconf: delaying package configuration, since apt-utils is not installed
+#5 12.46 Fetched 360 kB in 3s (111 kB/s)
+#5 12.47 Selecting previously unselected package libcap2-bin.
+(Reading database ... 4376 files and directories currently installed.)
+#5 12.48 Preparing to unpack .../libcap2-bin_1%3a2.66-5ubuntu2.4_arm64.deb ...
+#5 12.49 Unpacking libcap2-bin (1:2.66-5ubuntu2.4) ...
+#5 12.51 Selecting previously unselected package iputils-ping.
+#5 12.51 Preparing to unpack .../iputils-ping_3%3a20240117-1ubuntu0.1_arm64.deb ...
+#5 12.51 Unpacking iputils-ping (3:20240117-1ubuntu0.1) ...
+#5 12.53 Selecting previously unselected package nano.
+#5 12.53 Preparing to unpack .../nano_7.2-2ubuntu0.2_arm64.deb ...
+#5 12.53 Unpacking nano (7.2-2ubuntu0.2) ...
+#5 12.56 Setting up libcap2-bin (1:2.66-5ubuntu2.4) ...
+#5 12.56 Setting up nano (7.2-2ubuntu0.2) ...
+#5 12.57 update-alternatives: using /bin/nano to provide /usr/bin/editor (editor) in auto mode
+#5 12.57 update-alternatives: warning: skip creation of /usr/share/man/man1/editor.1.gz because associated file /usr/share/man/man1/nano.1.gz (of link group editor) doesn't exist
+#5 12.58 update-alternatives: using /bin/nano to provide /usr/bin/pico (pico) in auto mode
+#5 12.58 update-alternatives: warning: skip creation of /usr/share/man/man1/pico.1.gz because associated file /usr/share/man/man1/nano.1.gz (of link group pico) doesn't exist
+#5 12.58 Setting up iputils-ping (3:20240117-1ubuntu0.1) ...
+#5 DONE 12.6s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 0.1s done
+#6 exporting manifest sha256:ea1b0efbfe7a67e5fa60158638e15a7eb5d105fe4c905ac9b6c5b5e0ee2916e2 done
+#6 exporting config sha256:d06bb9d540c2e3dbe0b6e40a4c4148d48c0700478ccaac5a3cb400ccd703686f 0.0s done
+#6 exporting attestation manifest sha256:e434f52ab399b1a7de12bf115be47e5f5c6e578f35e3849d0ffb2c74ebe703e2 0.0s done
+#6 exporting manifest list sha256:b0b812446f03ff662812caf7103841222a34847cd46e90f11ae0260702c85b89 0.0s done
+#6 naming to docker.io/library/my-ubuntu:1.0 done
+#6 unpacking to docker.io/library/my-ubuntu:1.0 0.0s done
+#6 DONE 0.2s
+
+$ cat Dockerfile
+FROM ubuntu:24.04
+RUN apt-get update && apt-get install -y --no-install-recommends nano iputils-ping \
+    && rm -rf /var/lib/apt/lists/*
+CMD ["/bin/bash"]
+$ docker run --rm my-ubuntu:1.0 nano --version
+ GNU nano, version 7.2
+ (C) 2023 the Free Software Foundation and various contributors
+ Compiled options: --disable-libmagic --enable-utf8
+$ docker run --rm my-ubuntu:1.0 ping -c 2 127.0.0.1
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.046 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.176 ms
+
+--- 127.0.0.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1034ms
+rtt min/avg/max/mdev = 0.046/0.111/0.176/0.065 ms
+
+$ docker images --format {{.Repository}}:{{.Tag}} {{.ID}} {{.Size}}
+my-ubuntu:1.0 b0b812446f03 141MB
+my_ubuntu_nano:latest 5a10cbf12602 262MB
+nginx:latest d7651a0bea49 262MB
+ubuntu:24.04 541f4bc68ba6 141MB
+mysql:8.0 7dcddc01f13b 1.09GB
+hello-world:latest 8c1bdbe92e92 22.6kB
+wordpress:6.8-php8.3-apache 30bff39330d1 1.06GB
+ubuntu:latest a8417def3fc3 181MB
+$ docker image history my_ubuntu_nano
+IMAGE          CREATED          CREATED BY                                      SIZE      COMMENT
+5a10cbf12602   17 seconds ago   /bin/bash                                       49.8MB
+a8417def3fc3   4 weeks ago      umoci raw add-layer --image /home/buildd/roc…   12.3kB    Add rock control metadata
+<missing>      4 weeks ago      umoci config --image /home/buildd/rockcraft-…   0B        Set annotations
+<missing>      4 weeks ago      umoci config --image /home/buildd/rockcraft-…   0B        Set labels
+<missing>      4 weeks ago      umoci config --image /home/buildd/rockcraft-…   0B        Set default PATH for bare-based rock
+<missing>      4 weeks ago      umoci config --image /home/buildd/rockcraft-…   0B        Set default commands
+<missing>      4 weeks ago      umoci config --image /home/buildd/rockcraft-…   0B        Set entrypoint
+<missing>      4 weeks ago      umoci raw add-layer --image /home/buildd/roc…   136MB
+$ docker image history my-ubuntu:1.0
+IMAGE          CREATED         CREATED BY                                      SIZE      COMMENT
+b0b812446f03   2 seconds ago   CMD ["/bin/bash"]                               0B        buildkit.dockerfile.v0
+<missing>      2 seconds ago   RUN /bin/sh -c apt-get update && apt-get ins…   1.61MB    buildkit.dockerfile.v0
+<missing>      7 days ago      /bin/sh -c #(nop)  CMD ["/bin/bash"]            0B
+<missing>      7 days ago      /bin/sh -c #(nop) ADD file:4083c8fc46a7ac99a…   110MB
+<missing>      7 days ago      /bin/sh -c #(nop)  LABEL org.opencontainers.…   0B
+<missing>      7 days ago      /bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH     0B
+<missing>      7 days ago      /bin/sh -c #(nop)  ARG RELEASE                  0B
+$ docker images
+IMAGE                         ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-world:latest            8c1bdbe92e92       22.6kB         10.3kB
+my-ubuntu:1.0                 b0b812446f03        141MB         29.3MB
+my_ubuntu_nano:latest         5a10cbf12602        262MB         75.9MB
+mysql:8.0                     7dcddc01f13b       1.09GB          245MB
+nginx:latest                  d7651a0bea49        262MB         65.2MB
+ubuntu:24.04                  541f4bc68ba6        141MB         30.9MB
+ubuntu:latest                 a8417def3fc3        181MB         44.9MB
+wordpress:6.8-php8.3-apache   30bff39330d1       1.06GB          263MB
+$ docker image inspect --format {{.RepoTags}} {{.Size}} bytes {{len .RootFS.Layers}} layers my_ubuntu_nano
+[my_ubuntu_nano:latest] 262104974 bytes 3 layers
+$ docker image history --no-trunc my_ubuntu_nano
+IMAGE                                                                     CREATED          CREATED BY                                                                                                                                                                                                               SIZE      COMMENT
+sha256:5a10cbf126028fdf297d9f892db24b3880dcf5a401cc6d4a4ff35c74a436c3d4   18 seconds ago   /bin/bash                                                                                                                                                                                                                49.8MB
+sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd   4 weeks ago      umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/.temp_layer.control_data.9016.tar   12.3kB    Add rock control metadata
+<missing>                                                                 4 weeks ago      umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=26.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-11-23T15:53:18.425428+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+
+Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
+It is the world's most popular operating system across public clouds and OpenStack clouds.
+It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
+Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
+            0B            Set annotations
+<missing>   4 weeks ago   umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.labels --config.label org.opencontainers.image.version=26.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-11-23T15:53:18.425428+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+
+Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
+It is the world's most popular operating system across public clouds and OpenStack clouds.
+It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
+Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
+            0B            Set labels
+<missing>   4 weeks ago   umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin                                           0B        Set default PATH for bare-based rock
+<missing>   4 weeks ago   umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.cmd --config.cmd /bin/bash                                                                                0B        Set default commands
+<missing>   4 weeks ago   umoci config --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:26.04 --clear=config.entrypoint --clear=config.cmd                                                                             0B        Set entrypoint
+<missing>   4 weeks ago   umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-49a17f033f402ec29c094cfd7caf5354/images/.temp_layer.9016.tar --tag 26.04   136MB
+$ docker image inspect --format {{.RepoTags}} {{.Size}} bytes {{len .RootFS.Layers}} layers my-ubuntu:1.0
+[my-ubuntu:1.0] 141382060 bytes 2 layers
+$ docker image history --no-trunc my-ubuntu:1.0
+IMAGE                                                                     CREATED         CREATED BY                                                                                                                                    SIZE      COMMENT
+sha256:b0b812446f03ff662812caf7103841222a34847cd46e90f11ae0260702c85b89   3 seconds ago   CMD ["/bin/bash"]                                                                                                                             0B        buildkit.dockerfile.v0
+<missing>                                                                 3 seconds ago   RUN /bin/sh -c apt-get update && apt-get install -y --no-install-recommends nano iputils-ping     && rm -rf /var/lib/apt/lists/* # buildkit   1.61MB    buildkit.dockerfile.v0
+<missing>                                                                 7 days ago      /bin/sh -c #(nop)  CMD ["/bin/bash"]                                                                                                          0B
+<missing>                                                                 7 days ago      /bin/sh -c #(nop) ADD file:4083c8fc46a7ac99a1dbd21c49b0aac6cbb5f4b22a18d9ea2e5006913a76784d in /                                              110MB
+<missing>                                                                 7 days ago      /bin/sh -c #(nop)  LABEL org.opencontainers.image.version=24.04                                                                               0B
+<missing>                                                                 7 days ago      /bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH                                                                                                   0B
+<missing>                                                                 7 days ago      /bin/sh -c #(nop)  ARG RELEASE                                                                                                                0B
+$ docker rmi my_ubuntu_nano
+Untagged: my_ubuntu_nano:latest
+Deleted: sha256:5a10cbf126028fdf297d9f892db24b3880dcf5a401cc6d4a4ff35c74a436c3d4
+$ docker ps -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES

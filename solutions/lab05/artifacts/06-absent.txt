@@ -1,0 +1,24 @@
+2026-12-22T23:40:52+03:00
+
+$ hostname
+debian
+$ uname -m
+aarch64
+$ cat /etc/debian_version
+13.7
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       276Mi       3.6Gi       4.9Mi       118Mi       3.6Gi
+Swap:          856Mi          0B       856Mi
+$ df -h /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda3        14G  1.6G   12G  13% /
+$ id dev
+uid=1001(dev) gid=1001(dev) groups=1001(dev),27(sudo),100(users)
+$ bash -n script_passport_v5.sh
+$ ./script_passport_v5.sh PASSPORT/absent.txt
+Готово: PASSPORT/absent.txt (root)
+exit=0
+$ grep -A1 === Docker === PASSPORT/absent.txt
+=== Docker ===
+Docker не установлен

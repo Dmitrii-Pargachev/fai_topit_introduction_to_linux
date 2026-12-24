@@ -1,0 +1,239 @@
+Инвентаризация v5 | режим: root | пользователь: root
+
+=== Дата и рабочий каталог ===
+Tue Dec 22 23:49:54 MSK 2026
+/root/lab05
+
+=== Ядро и разрядность ===
+Linux debian 6.12.113+deb13-arm64 #1 SMP Debian 6.12.113-1 (2026-10-15) aarch64 GNU/Linux
+
+=== Версия ОС ===
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.7
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+
+=== Процессор ===
+Architecture:                            aarch64
+Vendor ID:                               Apple
+Model name:                              -
+BIOS Model name:                         virt-10.0  CPU @ 2.0GHz
+Логических ядер: 6
+
+=== Кэш ===
+нет данных
+
+=== Память ===
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       913Mi       2.5Gi        27Mi       629Mi       2.9Gi
+Swap:          856Mi          0B       856Mi
+
+=== Материнская плата ===
+# dmidecode 3.6
+Getting SMBIOS data from sysfs.
+SMBIOS 3.0.0 present.
+
+
+=== BIOS ===
+# dmidecode 3.6
+Getting SMBIOS data from sysfs.
+SMBIOS 3.0.0 present.
+
+Handle 0x0000, DMI type 0, 26 bytes
+BIOS Information
+	Vendor: EFI Development Kit II / OVMF
+	Version: 0.0.0
+	Release Date: 02/06/2015
+	Address: 0xE8000
+	Runtime Size: 96 kB
+	ROM Size: 64 kB
+	Characteristics:
+		BIOS characteristics not supported
+		Targeted content distribution is supported
+		UEFI is supported
+		System is a virtual machine
+	BIOS Revision: 0.0
+
+
+=== Устройства PCI ===
+00:00.0 Host bridge: Red Hat, Inc. QEMU PCIe Host bridge
+00:01.0 Ethernet controller: Red Hat, Inc. Virtio network device
+00:02.0 Display controller: Red Hat, Inc. Virtio 1.0 GPU (rev 01)
+00:03.0 Audio device: Intel Corporation 82801FB/FBM/FR/FW/FRW (ICH6 Family) High Definition Audio Controller (rev 01)
+00:04.0 USB controller: NEC Corporation uPD720200 USB 3.0 Host Controller (rev 03)
+00:05.0 USB controller: Red Hat, Inc. QEMU XHCI Host Controller (rev 01)
+00:06.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:07.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:08.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:09.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:0a.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:0b.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:0c.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:0d.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:0e.0 SCSI storage controller: Red Hat, Inc. Virtio block device
+00:0f.0 Communication controller: Red Hat, Inc. Virtio console
+00:10.0 Unclassified device [00ff]: Red Hat, Inc. Virtio RNG
+
+=== Пользователи ===
+root (UID 0) | root | вход: Mon Dec 21 12:31:14 +0300 2026 | смена пароля: Dec 11, 2026
+user (UID 1000) | user cdrom floppy audio dip video plugdev users netdev | вход: нет данных | смена пароля: Oct 21, 2026
+dev (UID 1001) | dev sudo users | вход: Tue Dec 22 23:49:44 +0300 2026 | смена пароля: Nov 11, 2026
+pds-1 (UID 1002) | pds-1 sudo users | вход: Mon Dec 21 12:35:32 +0300 2026 | смена пароля: Nov 25, 2026
+u1 (UID 1003) | u1 users project | вход: Mon Dec 21 12:32:16 +0300 2026 | смена пароля: Dec 12, 2026
+u2 (UID 1004) | u2 users project | вход: нет данных | смена пароля: Dec 21, 2026
+u3 (UID 1005) | u3 users project | вход: Mon Dec 21 12:29:36 +0300 2026 | смена пароля: Dec 12, 2026
+u4 (UID 1006) | u4 users sec2read | вход: нет данных | смена пароля: Dec 12, 2026
+u5 (UID 1007) | u5 users sec2read | вход: нет данных | смена пароля: Dec 12, 2026
+
+=== Параметры sshd ===
+port 22 (по умолчанию)
+logingracetime 30 (задан явно)
+maxauthtries 2 (задан явно)
+permitrootlogin no (задан явно)
+pubkeyauthentication yes (задан явно)
+passwordauthentication no (задан явно)
+
+=== Топ-5 процессов по памяти ===
+    PID    PPID USER     %MEM COMMAND
+   1407    1383 999      10.1 mysqld
+    827       1 root      2.5 dockerd
+    796       1 root      1.4 containerd
+   1729    1501 www-data  1.2 apache2
+   1732    1501 www-data  1.1 apache2
+
+=== Подозрительные учётные записи ===
+Пустых паролей и дополнительных UID 0 нет.
+
+=== Файлы с suid ===
+/usr/bin/chfn
+/usr/bin/chsh
+/usr/bin/fusermount3
+/usr/bin/gpasswd
+/usr/bin/mount
+/usr/bin/newgrp
+/usr/bin/passwd
+/usr/bin/su
+/usr/bin/sudo
+/usr/bin/umount
+
+=== Диски ===
+Диск | Байт | Лог. сектор, Б | Лог. секторов | По 512 Б | Модель
+/dev/vda | 17179869184 | 512 | 33554432 | 33554432 | —
+/dev/vdb | 2147483648 | 512 | 4194304 | 4194304 | —
+/dev/vdc | 2147483648 | 512 | 4194304 | 4194304 | —
+/dev/vdd | 2147483648 | 512 | 4194304 | 4194304 | —
+/dev/vde | 2147483648 | 512 | 4194304 | 4194304 | —
+/dev/vdf | 2147483648 | 512 | 4194304 | 4194304 | —
+/dev/vdg | 2147483648 | 512 | 4194304 | 4194304 | —
+/dev/vdh | 2147483648 | 512 | 4194304 | 4194304 | —
+/dev/vdi | 2147483648 | 512 | 4194304 | 4194304 | —
+
+=== Разделы ===
+Раздел | Диск | Размер | Таблица | PARTUUID
+/dev/vda1 | /dev/vda | 16M | gpt | f3954886-f3b1-40cc-812c-9b6086d386e9
+/dev/vda2 | /dev/vda | 884M | gpt | f1beb325-5e5b-4a60-aef1-c6eba8511820
+/dev/vda3 | /dev/vda | 14.3G | gpt | bd2def24-2269-49aa-97c0-d17f639fff6c
+/dev/vda4 | /dev/vda | 857M | gpt | f4119da2-5dcc-4053-9160-ca26327183f8
+/dev/vdb1 | /dev/vdb | 2G | gpt | 38f3209f-91ac-4f47-8566-0619e4252115
+/dev/vdc1 | /dev/vdc | 2G | gpt | 358b6634-faa3-449d-85b0-3caf19007abf
+/dev/vdd1 | /dev/vdd | 2G | gpt | efa038d1-792c-44eb-a694-86e0c6470bff
+/dev/vde1 | /dev/vde | 2G | gpt | 58a0aafa-2807-4e09-a733-04dace0a1f96
+/dev/vdf1 | /dev/vdf | 2G | gpt | 7e4804bb-ff92-451d-811a-3c10f9c164ed
+/dev/vdg1 | /dev/vdg | 2G | gpt | 1fb5e65c-b1ec-48ef-87e3-01fbb028665d
+/dev/vdh1 | /dev/vdh | 2G | gpt | 23a959f0-6948-4b93-9913-368dfe968baf
+/dev/vdi1 | /dev/vdi | 2G | gpt | 64b8fc47-7376-4339-9fa0-fdf671719a93
+
+=== Файловые системы ===
+PATH="/dev/sr0" TYPE="rom" SIZE="1024M" FSTYPE="—" UUID="—" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vda" TYPE="disk" SIZE="16G" FSTYPE="—" UUID="—" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vda1" TYPE="part" SIZE="16M" FSTYPE="—" UUID="—" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vda2" TYPE="part" SIZE="884M" FSTYPE="vfat" UUID="A135-DB08" LABEL="—" FSSIZE="883.7M" FSUSED="9.6M" FSUSE%="1%"
+PATH="/dev/vda3" TYPE="part" SIZE="14.3G" FSTYPE="ext4" UUID="f96a83b0-2ad1-4a48-9baf-ad1d9f0c3a0e" LABEL="—" FSSIZE="14G" FSUSED="5G" FSUSE%="36%"
+PATH="/dev/vda4" TYPE="part" SIZE="857M" FSTYPE="swap" UUID="9b9b12d8-6513-433b-8b07-145996792e55" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vdb" TYPE="disk" SIZE="2G" FSTYPE="—" UUID="—" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vdb1" TYPE="part" SIZE="2G" FSTYPE="ext4" UUID="a4e29167-a234-4e1f-8814-6c1e6402c3ea" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vdc" TYPE="disk" SIZE="2G" FSTYPE="—" UUID="—" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vdc1" TYPE="part" SIZE="2G" FSTYPE="LVM2_member" UUID="L2vmN8-hyxz-FhjV-lxym-KIRn-8P79-dvf9a2" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/mapper/gr01-lv_linear" TYPE="lvm" SIZE="4G" FSTYPE="ext4" UUID="12bf0ebd-d077-4cad-9030-18d3bfb6a51e" LABEL="—" FSSIZE="3.9G" FSUSED="796K" FSUSE%="0%"
+PATH="/dev/vdd" TYPE="disk" SIZE="2G" FSTYPE="—" UUID="—" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vdd1" TYPE="part" SIZE="2G" FSTYPE="LVM2_member" UUID="4YQJjo-g01p-b4g0-7ace-ugJ8-yCfZ-HvgL3N" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vde" TYPE="disk" SIZE="2G" FSTYPE="—" UUID="—" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vde1" TYPE="part" SIZE="2G" FSTYPE="LVM2_member" UUID="nHGscc-zGCR-3mtI-mu7u-4NxD-C3MO-3XJSB2" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/mapper/gr02-lv_stripe" TYPE="lvm" SIZE="4G" FSTYPE="ext4" UUID="f8321453-4464-42b4-a558-33318c4d167a" LABEL="—" FSSIZE="3.9G" FSUSED="1M" FSUSE%="0%"
+PATH="/dev/vdf" TYPE="disk" SIZE="2G" FSTYPE="—" UUID="—" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vdf1" TYPE="part" SIZE="2G" FSTYPE="LVM2_member" UUID="70iNte-ZP9i-XKN3-oddX-4swA-10fw-rmts8U" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vdg" TYPE="disk" SIZE="2G" FSTYPE="—" UUID="—" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vdg1" TYPE="part" SIZE="2G" FSTYPE="LVM2_member" UUID="XM1FwU-qqGJ-u6Fp-Ihn7-yiIh-8dGr-2zHni9" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/mapper/gr03-lv_mirror_rmeta_0" TYPE="lvm" SIZE="4M" FSTYPE="—" UUID="—" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/mapper/gr03-lv_mirror" TYPE="lvm" SIZE="1G" FSTYPE="ext4" UUID="1d2ab07e-b8b0-4f6f-91c5-ef57715a8614" LABEL="—" FSSIZE="973.4M" FSUSED="284K" FSUSE%="0%"
+PATH="/dev/mapper/gr03-lv_mirror_rimage_0" TYPE="lvm" SIZE="1G" FSTYPE="—" UUID="—" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vdh" TYPE="disk" SIZE="2G" FSTYPE="—" UUID="—" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vdh1" TYPE="part" SIZE="2G" FSTYPE="LVM2_member" UUID="EGVaIM-3NM6-2eHp-X5ad-YDcZ-cZl9-DiiPhW" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/mapper/gr03-lv_mirror_rmeta_1" TYPE="lvm" SIZE="4M" FSTYPE="—" UUID="—" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/mapper/gr03-lv_mirror_rimage_1" TYPE="lvm" SIZE="1G" FSTYPE="—" UUID="—" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vdi" TYPE="disk" SIZE="2G" FSTYPE="—" UUID="—" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+PATH="/dev/vdi1" TYPE="part" SIZE="2G" FSTYPE="LVM2_member" UUID="g8tfNx-bMRH-TxDi-aHZ7-ZwY1-WRMG-3v4HQn" LABEL="—" FSSIZE="—" FSUSED="—" FSUSE%="—"
+
+Filesystem                 Type      Size  Used Avail Use% Mounted on
+/dev/vda3                  ext4       14G  5.0G  8.3G  38% /
+efivarfs                   efivarfs  256K   20K  236K   8% /sys/firmware/efi/efivars
+/dev/mapper/gr03-lv_mirror ext4      974M  284K  906M   1% /mnt/vol3
+/dev/vda2                  vfat      884M  9.6M  875M   2% /boot/efi
+/dev/mapper/gr01-lv_linear ext4      3.9G  796K  3.7G   1% /mnt/vol1
+/dev/mapper/gr02-lv_stripe ext4      3.9G  1.1M  3.7G   1% /mnt/vol2
+overlay                    overlay    14G  5.0G  8.3G  38% /var/lib/docker/rootfs/overlayfs/b090a7e1453942d6b94872f80b814e7a903ba873b6ebcbbe260c29865241e11d
+overlay                    overlay    14G  5.0G  8.3G  38% /var/lib/docker/rootfs/overlayfs/e9b39ba1ecac1240f9664f0e2e7599d4239fef77e16ff970a740708388cd8299
+
+=== Точки монтирования ===
+/dev/vda3 / ext4 rw,relatime,errors=remount-ro
+/dev/mapper/gr03-lv_mirror /mnt/vol3 ext4 rw,relatime
+/dev/vda2 /boot/efi vfat rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro
+/dev/mapper/gr01-lv_linear /mnt/vol1 ext4 rw,relatime
+/dev/mapper/gr02-lv_stripe /mnt/vol2 ext4 rw,relatime,stripe=32
+Записи fstab без соответствующего монтирования (кроме swap):
+/dev/sr0 -> /media/cdrom0 (udf,iso9660, user,noauto)
+
+=== LVM ===
+  PV | PV UUID | VG | PSize | PFree
+  /dev/vdc1 | L2vmN8-hyxz-FhjV-lxym-KIRn-8P79-dvf9a2 | gr01 | <2.00g | 0 
+  /dev/vdd1 | 4YQJjo-g01p-b4g0-7ace-ugJ8-yCfZ-HvgL3N | gr01 | <2.00g | 1016.00m
+  /dev/vde1 | nHGscc-zGCR-3mtI-mu7u-4NxD-C3MO-3XJSB2 | gr02 | <2.00g | 0 
+  /dev/vdf1 | 70iNte-ZP9i-XKN3-oddX-4swA-10fw-rmts8U | gr02 | <2.00g | 0 
+  /dev/vdg1 | XM1FwU-qqGJ-u6Fp-Ihn7-yiIh-8dGr-2zHni9 | gr03 | <2.00g | 1016.00m
+  /dev/vdh1 | EGVaIM-3NM6-2eHp-X5ad-YDcZ-cZl9-DiiPhW | gr03 | <2.00g | 1016.00m
+  /dev/vdi1 | g8tfNx-bMRH-TxDi-aHZ7-ZwY1-WRMG-3v4HQn | gr01 | <2.00g | 1020.00m
+  VG | #PV | #LV | VSize | VFree | Ext
+  gr01 | 3 | 1 | <5.99g | <1.99g | 4.00m
+  gr02 | 2 | 1 | 3.99g | 0  | 4.00m
+  gr03 | 2 | 1 | 3.99g | 1.98g | 4.00m
+  VG | LV | LSize | Type | Attr | Cpy%Sync | Devices
+  gr01 | lv_linear | 4.00g | linear | -wi-ao---- |  | /dev/vdc1(0)
+  gr01 | lv_linear | 4.00g | linear | -wi-ao---- |  | /dev/vdd1(0)
+  gr01 | lv_linear | 4.00g | linear | -wi-ao---- |  | /dev/vdi1(0)
+  gr02 | lv_stripe | 3.99g | striped | -wi-ao---- |  | /dev/vde1(0),/dev/vdf1(0)
+  gr03 | lv_mirror | 1.00g | raid1 | rwi-aor--- | 100.00 | lv_mirror_rimage_0(0),lv_mirror_rimage_1(0)
+  gr03 | [lv_mirror_rimage_0] | 1.00g | linear | iwi-aor--- |  | /dev/vdg1(1)
+  gr03 | [lv_mirror_rimage_1] | 1.00g | linear | iwi-aor--- |  | /dev/vdh1(1)
+  gr03 | [lv_mirror_rmeta_0] | 4.00m | linear | ewi-aor--- |  | /dev/vdg1(0)
+  gr03 | [lv_mirror_rmeta_1] | 4.00m | linear | ewi-aor--- |  | /dev/vdh1(0)
+
+=== Docker ===
+Служба docker: active
+Клиент: 29.10.2 | Сервер: 29.10.2
+Репозиторий | Тег | ID | Размер
+my-ubuntu | 1.0 | b0b812446f03 | 141MB
+nginx | latest | d7651a0bea49 | 262MB
+ubuntu | 24.04 | 541f4bc68ba6 | 141MB
+mysql | 8.0 | 7dcddc01f13b | 1.09GB
+hello-world | latest | 8c1bdbe92e92 | 22.6kB
+wordpress | 6.8-php8.3-apache | 30bff39330d1 | 1.06GB
+ubuntu | latest | a8417def3fc3 | 181MB
+ID | Имя | Образ | Статус | Порты
+e9b39ba1ecac | wp_web | wordpress:6.8-php8.3-apache | Up 6 seconds | 127.0.0.1:8080->80/tcp
+b090a7e14539 | wp_db | mysql:8.0 | Up 6 seconds | 3306/tcp, 33060/tcp

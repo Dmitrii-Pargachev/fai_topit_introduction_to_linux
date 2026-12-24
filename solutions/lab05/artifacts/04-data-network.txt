@@ -1,0 +1,177 @@
+$ mkdir /tmp/realdir
+$ echo "Debian -> d1" > /tmp/realdir/host.txt
+$ docker run -d --name d1 -v /tmp/realdir:/app ubuntu sleep infinity
+ced72115ca2ca051cd5ef58a05af1be5f55336bb1dc1002c93695cb7a3637a21
+$ docker exec d1 ls /app
+host.txt
+$ docker exec d1 cat /app/host.txt
+Debian -> d1
+$ docker exec d1 sh -c echo "d1 -> Debian" > /app/guest.txt
+$ cat /tmp/realdir/guest.txt
+d1 -> Debian
+
+$ docker volume create my_data
+my_data
+$ docker run -d --name d2 -v my_data:/data ubuntu sleep infinity
+25d13631cae1d434c924eefb9217aae982f6caa1733e4aa195dca6df525c4ebf
+$ docker exec d2 sh -c echo "ITMO / lab 05 / volume" > /data/saved.txt
+$ docker rm -f d2
+d2
+$ docker run -d --name d2 -v my_data:/data ubuntu sleep infinity
+469744cbb0494954721f2682800e48a54ad7433db1a93e4cfa64a7ffc507cbd8
+$ docker exec d2 cat /data/saved.txt
+ITMO / lab 05 / volume
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     my_data
+$ docker volume inspect my_data
+[
+    {
+        "CreatedAt": "2026-12-22T23:45:06+03:00",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/my_data/_data",
+        "Name": "my_data",
+        "Options": null,
+        "Scope": "local"
+    }
+]
+
+$ docker cp /tmp/realdir/host.txt d2:/tmp/message.txt
+$ docker exec d2 cat /tmp/message.txt
+Debian -> d1
+$ docker cp d2:/tmp/message.txt ./back.txt
+$ cmp /tmp/realdir/host.txt back.txt
+cmp exit=0
+$ sha256sum /tmp/realdir/host.txt back.txt
+ed1b26e41a8fc59b53793feca0f9cd4223807d5867c0a8c03b8734d8406bb677  /tmp/realdir/host.txt
+ed1b26e41a8fc59b53793feca0f9cd4223807d5867c0a8c03b8734d8406bb677  back.txt
+
+$ docker run -d --name web -p 127.0.0.1:8080:80 nginx
+41a3436f907d50be22ef31efb84cc88a60aff09f5c3d2dc258efbb4789c2c1dd
+$ docker port web
+80/tcp -> 127.0.0.1:8080
+$ ss -ltnp sport = :8080
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      4096       127.0.0.1:8080      0.0.0.0:*    users:(("docker-proxy",pid=6071,fd=8))
+$ curl -fsSI http://localhost:8080
+HTTP/1.1 200 OK
+Server: nginx/1.31.11
+Date: Tue, 22 Dec 2026 20:45:08 GMT
+Content-Type: text/html
+Content-Length: 896
+Last-Modified: Wed, 02 Dec 2026 17:52:24 GMT
+Connection: keep-alive
+ETag: "6b105ad8-380"
+Accept-Ranges: bytes
+
+$ curl -fsS http://localhost:8080 | grep Welcome
+<title>Welcome to nginx!</title>
+<h1>Welcome to nginx!</h1>
+$ docker stop web
+web
+$ docker rm web
+web
+
+$ docker network create my_network
+21cff3017bcac5b7629b8aa268725409f6ed7ff3358ee941933716f58bdde2f7
+$ docker run -dit --name u1 --network my_network my-ubuntu:1.0
+59a04ac9dafdb2640c98ee98410909034248e781814f19c2d57aabcfa53b17e5
+$ docker run -dit --name u2 --network my_network my-ubuntu:1.0
+2f2a1651e2bc9c8fb894662d181671ad6a371d39e59ecfc8ee49bf9156c2b926
+$ docker exec u1 getent hosts u2
+172.18.0.3      u2
+$ docker exec u1 ping -c 2 u2
+PING u2 (172.18.0.3) 56(84) bytes of data.
+64 bytes from u2.my_network (172.18.0.3): icmp_seq=1 ttl=64 time=0.101 ms
+64 bytes from u2.my_network (172.18.0.3): icmp_seq=2 ttl=64 time=0.137 ms
+
+--- u2 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1006ms
+rtt min/avg/max/mdev = 0.101/0.119/0.137/0.018 ms
+$ docker network ls
+NETWORK ID     NAME         DRIVER    SCOPE
+b68ab5d85025   bridge       bridge    local
+3aaa8a95aee7   host         host      local
+21cff3017bca   my_network   bridge    local
+31d4cef0c049   none         null      local
+$ docker network inspect -f {{range .Containers}}{{.Name}}={{.IPv4Address}} {{end}} my_network
+u2=172.18.0.3/16 u1=172.18.0.2/16
+$ docker network inspect my_network
+[
+    {
+        "Name": "my_network",
+        "Id": "21cff3017bcac5b7629b8aa268725409f6ed7ff3358ee941933716f58bdde2f7",
+        "Created": "2026-12-22T23:45:09.256724876+03:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {
+            "2f2a1651e2bc9c8fb894662d181671ad6a371d39e59ecfc8ee49bf9156c2b926": {
+                "Name": "u2",
+                "EndpointID": "c72b59981216e3ad0975b2e7947bf75153c5ce30233afa008a7fe44ffa38e121",
+                "MacAddress": "92:06:61:e2:10:73",
+                "IPv4Address": "172.18.0.3/16",
+                "IPv6Address": ""
+            },
+            "59a04ac9dafdb2640c98ee98410909034248e781814f19c2d57aabcfa53b17e5": {
+                "Name": "u1",
+                "EndpointID": "57d12581045f1668e71d0cf170b56289002fa664ec03a8c88cfb2a4f7246b6f7",
+                "MacAddress": "26:94:ca:1b:04:92",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.18.0.0/16": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 65531
+                    }
+                }
+            }
+        }
+    }
+]
+
+$ docker rm -f d1 d2 u1 u2
+d1
+d2
+u1
+u2
+$ docker volume rm my_data
+my_data
+$ docker network rm my_network
+my_network
+$ docker ps -a
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+$ docker volume ls
+DRIVER    VOLUME NAME
+$ docker network ls
+NETWORK ID     NAME      DRIVER    SCOPE
+b68ab5d85025   bridge    bridge    local
+3aaa8a95aee7   host      host      local
+31d4cef0c049   none      null      local
+$ cat /tmp/realdir/guest.txt
+d1 -> Debian
